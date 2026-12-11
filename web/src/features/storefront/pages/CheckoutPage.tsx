@@ -14,7 +14,7 @@ const empty: Address = { full_name: '', phone: '', line1: '', line2: '', city: '
 // Keeps up to 10 digits; drops a pasted +91 / 91 country code.
 function toMobile(value: string): string {
   const digits = value.replace(/\D/g, '');
-  return (digits.length > 10 && digits.startsWith('91') ? digits.slice(2) : digits).slice(0, 10);
+  return (digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits).slice(0, 10);
 }
 
 function validate(a: Address): Partial<Record<keyof Address, string>> {

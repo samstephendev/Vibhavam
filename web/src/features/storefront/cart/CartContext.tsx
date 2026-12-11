@@ -71,13 +71,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       total: subtotal + shippingFee,
       add: (productId, quantity = 1) =>
         setRaw((prev) => {
+          const stock = getProductById(productId)?.stock ?? 0;
           const found = prev.find((l) => l.product_id === productId);
+          const next = Math.min((found?.quantity ?? 0) + quantity, stock);
+          if (next <= 0) return prev;
           if (found) {
-            return prev.map((l) =>
-              l.product_id === productId ? { ...l, quantity: l.quantity + quantity } : l,
-            );
+            return prev.map((l) => (l.product_id === productId ? { ...l, quantity: next } : l));
           }
-          return [...prev, { product_id: productId, quantity }];
+          return [...prev, { product_id: productId, quantity: next }];
         }),
       setQuantity,
       remove: (productId) => setQuantity(productId, 0),

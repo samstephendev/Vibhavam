@@ -52,7 +52,7 @@ export default function ProductListPage() {
     const rupees = (v: string) => (/^\d+$/.test(v) ? Number(v) * 100 : null);
     const min = rupees(filters.min) ?? 0;
     const max = rupees(filters.max) ?? Infinity;
-    const term = q.toLowerCase();
+    const term = q.trim().toLowerCase();
     const list = products.filter(
       (p) =>
         (!cat || p.category_id === cat.id) &&
