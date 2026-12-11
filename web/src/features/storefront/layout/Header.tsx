@@ -33,7 +33,7 @@ export default function Header() {
 
   // Close the mobile drawer if the window grows to desktop width.
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)');
+    const mq = window.matchMedia('(min-width: 1024px)');
     const onChange = () => mq.matches && setOpen(false);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -42,7 +42,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
-        <button className="-ml-2 rounded-control p-2 md:hidden" aria-label="Open menu" onClick={() => setOpen(true)}>
+        <button className="-ml-2 rounded-control p-2 lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}>
           <Menu className="h-5 w-5" />
         </button>
 
@@ -51,7 +51,7 @@ export default function Header() {
           Vibhavam
         </Link>
 
-        <nav className="ml-6 hidden items-center gap-6 text-sm font-medium text-ink-muted md:flex">
+        <nav className="ml-6 hidden items-center gap-6 text-sm font-medium text-ink-muted lg:flex">
           <NavLink to="/products" className={({ isActive }) => (isActive ? 'text-ink' : 'hover:text-ink')}>
             Shop all
           </NavLink>
@@ -86,14 +86,14 @@ export default function Header() {
         {open && (
           <>
             <motion.div
-              className="fixed inset-0 z-40 bg-ink/30 md:hidden"
+              className="fixed inset-0 z-40 bg-ink/30 lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
             />
             <motion.aside
-              className="fixed inset-y-0 left-0 z-50 flex h-dvh w-80 max-w-[85vw] flex-col gap-6 bg-surface p-5 shadow-soft md:hidden"
+              className="fixed inset-y-0 left-0 z-50 flex h-dvh w-80 max-w-[85vw] flex-col gap-6 bg-surface p-5 shadow-soft lg:hidden"
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}

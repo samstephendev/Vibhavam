@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Loader2, Lock, ShieldCheck } from 'lucide-react';
 import type { Address } from '../../../lib/types';
@@ -28,6 +28,10 @@ export default function CheckoutPage() {
   const [address, setAddress] = useState<Address>(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Address, string>>>({});
   const [paying, setPaying] = useState(false);
+  const payTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  // Leaving checkout mid-payment cancels the mock payment.
+  useEffect(() => () => clearTimeout(payTimer.current), []);
 
   if (lines.length === 0 && !paying) return <Navigate to="/cart" replace />;
 
@@ -43,7 +47,7 @@ export default function CheckoutPage() {
     // Mock payment. Real flow: create Razorpay order on the PHP API, open
     // Razorpay Checkout, then the server verifies the signature before marking paid.
     setPaying(true);
-    setTimeout(() => {
+    payTimer.current = setTimeout(() => {
       const order = createMockOrder(lines, address, subtotal, shippingFee);
       clear();
       navigate(`/order-confirmation/${order.order_number}`, { replace: true });

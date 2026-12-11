@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Check, ChevronRight, PackageX, RotateCcw, ShoppingCart, Store, Truck } from 'lucide-react';
@@ -45,6 +45,8 @@ function ProductDetail({ slug }: { slug: string }) {
   const navigate = useNavigate();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const addedTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(addedTimer.current), []);
 
   if (loading) return <DetailSkeleton />;
   if (!product) {
@@ -62,7 +64,8 @@ function ProductDetail({ slug }: { slug: string }) {
   const addToCart = () => {
     add(product.id, qty);
     setAdded(true);
-    setTimeout(() => setAdded(false), 1800);
+    clearTimeout(addedTimer.current);
+    addedTimer.current = setTimeout(() => setAdded(false), 1800);
   };
 
   return (

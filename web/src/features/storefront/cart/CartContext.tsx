@@ -42,7 +42,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [raw, setRaw] = useState<CartLine[]>(load);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(raw));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(raw));
+    } catch {
+      // Storage full or disabled: the cart still works for this visit.
+    }
   }, [raw]);
 
   const value = useMemo<CartContextValue>(() => {
