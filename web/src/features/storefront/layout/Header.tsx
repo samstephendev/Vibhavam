@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Search, ShoppingCart, User, X } from 'lucide-react';
@@ -30,6 +30,14 @@ function SearchBox({ onDone }: { onDone?: () => void }) {
 export default function Header() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
+
+  // Close the mobile drawer if the window grows to desktop width.
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onChange = () => mq.matches && setOpen(false);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
