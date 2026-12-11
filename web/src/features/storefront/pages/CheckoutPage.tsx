@@ -11,16 +11,19 @@ import OrderSummary from '../components/OrderSummary';
 
 const empty: Address = { full_name: '', phone: '', line1: '', line2: '', city: '', state: '', pincode: '' };
 
-// Keeps up to 10 digits; drops a pasted +91 / 91 country code.
+// Digits only, room for a +91 prefix. normalizeMobile() drops the prefix.
 function toMobile(value: string): string {
-  const digits = value.replace(/\D/g, '');
-  return (digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits).slice(0, 10);
+  return value.replace(/\D/g, '').slice(0, 12);
+}
+
+function normalizeMobile(digits: string): string {
+  return digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
 }
 
 function validate(a: Address): Partial<Record<keyof Address, string>> {
   const e: Partial<Record<keyof Address, string>> = {};
   if (a.full_name.trim().length < 2) e.full_name = 'Enter your full name';
-  if (!/^[6-9]\d{9}$/.test(a.phone)) e.phone = 'Enter a 10-digit mobile number';
+  if (!/^[6-9]\d{9}$/.test(normalizeMobile(a.phone))) e.phone = 'Enter a 10-digit mobile number';
   if (a.line1.trim().length < 5) e.line1 = 'Enter your house and street';
   if (!a.city.trim()) e.city = 'Enter your city';
   if (!a.state.trim()) e.state = 'Enter your state';
@@ -54,7 +57,7 @@ export default function CheckoutPage() {
     // Razorpay Checkout, then the server verifies the signature before marking paid.
     setPaying(true);
     payTimer.current = setTimeout(() => {
-      const order = createMockOrder(lines, address, subtotal, shippingFee);
+      const order = createMockOrder(lines, { ...address, phone: normalizeMobile(address.phone) }, subtotal, shippingFee);
       clear();
       navigate(`/order-confirmation/${order.order_number}`, { replace: true });
     }, 1200);
