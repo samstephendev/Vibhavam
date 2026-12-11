@@ -40,6 +40,7 @@ export default function Header() {
   }, []);
 
   return (
+    <>
     <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
         <button className="-ml-2 rounded-control p-2 lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}>
@@ -70,7 +71,7 @@ export default function Header() {
           <Link to="/login" className="rounded-control p-2 hover:bg-ink/5" aria-label="Account">
             <User className="h-5 w-5" />
           </Link>
-          <Link to="/cart" className="relative rounded-control p-2 hover:bg-ink/5" aria-label={`Cart, ${count} items`}>
+          <Link to="/cart" className="relative rounded-control p-2 hover:bg-ink/5" aria-label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}>
             <ShoppingCart className="h-5 w-5" />
             {count > 0 && (
               <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1 text-[11px] font-semibold text-white">
@@ -80,8 +81,9 @@ export default function Header() {
           </Link>
         </div>
       </div>
+    </header>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer: outside <header>, whose backdrop-blur would trap fixed positioning */}
       <AnimatePresence>
         {open && (
           <>
@@ -121,6 +123,6 @@ export default function Header() {
           </>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

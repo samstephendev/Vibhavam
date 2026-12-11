@@ -59,21 +59,21 @@ export default function CheckoutPage() {
       <h1 className="text-2xl font-bold sm:text-3xl">Checkout</h1>
 
       <form onSubmit={submit} noValidate className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
-        <div className="space-y-6">
+        <fieldset disabled={paying} className="min-w-0 space-y-6">
           <section className="rounded-card border border-line bg-surface p-5 sm:p-6">
             <h2 className="text-base font-semibold">Shipping address</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <Field label="Full name" name="full_name" autoComplete="name" value={address.full_name} onChange={set('full_name')} error={errors.full_name} />
-              <Field label="Mobile number" name="phone" type="tel" inputMode="numeric" maxLength={10} autoComplete="tel-national"
-                value={address.phone} onChange={(e) => setAddress({ ...address, phone: e.target.value.replace(/\D/g, '') })} error={errors.phone} />
+              <Field label="Mobile number" name="phone" type="tel" inputMode="numeric" autoComplete="tel-national"
+                value={address.phone} onChange={(e) => setAddress({ ...address, phone: e.target.value.replace(/\D/g, '').slice(-10) })} error={errors.phone} />
               <Field label="House no., building, street" name="line1" autoComplete="address-line1" className="sm:col-span-2"
                 value={address.line1} onChange={set('line1')} error={errors.line1} />
               <Field label="Area, landmark (optional)" name="line2" autoComplete="address-line2" className="sm:col-span-2"
                 value={address.line2} onChange={set('line2')} />
               <Field label="City" name="city" autoComplete="address-level2" value={address.city} onChange={set('city')} error={errors.city} />
               <Field label="State" name="state" autoComplete="address-level1" value={address.state} onChange={set('state')} error={errors.state} />
-              <Field label="PIN code" name="pincode" inputMode="numeric" maxLength={6} autoComplete="postal-code"
-                value={address.pincode} onChange={(e) => setAddress({ ...address, pincode: e.target.value.replace(/\D/g, '') })} error={errors.pincode} />
+              <Field label="PIN code" name="pincode" inputMode="numeric" autoComplete="postal-code"
+                value={address.pincode} onChange={(e) => setAddress({ ...address, pincode: e.target.value.replace(/\D/g, '').slice(0, 6) })} error={errors.pincode} />
             </div>
           </section>
 
@@ -90,7 +90,7 @@ export default function CheckoutPage() {
               <ShieldCheck className="h-4 w-4 text-success" /> Payments are verified on our server before your order is confirmed.
             </p>
           </section>
-        </div>
+        </fieldset>
 
         <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <OrderSummary subtotal={subtotal} shippingFee={shippingFee} total={total}>

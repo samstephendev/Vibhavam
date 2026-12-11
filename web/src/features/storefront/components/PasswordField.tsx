@@ -1,4 +1,4 @@
-import { useState, type InputHTMLAttributes } from 'react';
+import { useId, useState, type InputHTMLAttributes } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
 interface Props extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
@@ -8,7 +8,8 @@ interface Props extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
 
 export default function PasswordField({ label, error, name, id, className = '', ...rest }: Props) {
   const [show, setShow] = useState(false);
-  const inputId = id ?? name ?? 'password';
+  const autoId = useId();
+  const inputId = id ?? name ?? autoId;
   const errorId = `${inputId}-error`;
   return (
     <div className={className}>

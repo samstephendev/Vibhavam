@@ -25,7 +25,8 @@ export default function ProductListPage() {
   const loading = useFakeLoading(400, params.toString());
 
   const q = params.get('q') ?? '';
-  const sort = (params.get('sort') as SortKey) in sorts ? (params.get('sort') as SortKey) : 'featured';
+  const rawSort = params.get('sort') ?? '';
+  const sort: SortKey = Object.hasOwn(sorts, rawSort) ? (rawSort as SortKey) : 'featured';
   const filters: Filters = {
     category: params.get('category') ?? '',
     min: params.get('min') ?? '',
