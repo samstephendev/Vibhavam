@@ -48,8 +48,10 @@ export default function ProductListPage() {
 
   const results = useMemo(() => {
     const cat = categories.find((c) => c.slug === filters.category);
-    const min = filters.min ? Number(filters.min) * 100 : 0;
-    const max = filters.max ? Number(filters.max) * 100 : Infinity;
+    // Whole rupees only; anything non-numeric in the URL is ignored.
+    const rupees = (v: string) => (/^\d+$/.test(v) ? Number(v) * 100 : null);
+    const min = rupees(filters.min) ?? 0;
+    const max = rupees(filters.max) ?? Infinity;
     const term = q.toLowerCase();
     const list = products.filter(
       (p) =>

@@ -11,6 +11,12 @@ import OrderSummary from '../components/OrderSummary';
 
 const empty: Address = { full_name: '', phone: '', line1: '', line2: '', city: '', state: '', pincode: '' };
 
+// Keeps up to 10 digits; drops a pasted +91 / 91 country code.
+function toMobile(value: string): string {
+  const digits = value.replace(/\D/g, '');
+  return (digits.length > 10 && digits.startsWith('91') ? digits.slice(2) : digits).slice(0, 10);
+}
+
 function validate(a: Address): Partial<Record<keyof Address, string>> {
   const e: Partial<Record<keyof Address, string>> = {};
   if (a.full_name.trim().length < 2) e.full_name = 'Enter your full name';
@@ -65,7 +71,7 @@ export default function CheckoutPage() {
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <Field label="Full name" name="full_name" autoComplete="name" value={address.full_name} onChange={set('full_name')} error={errors.full_name} />
               <Field label="Mobile number" name="phone" type="tel" inputMode="numeric" autoComplete="tel-national"
-                value={address.phone} onChange={(e) => setAddress({ ...address, phone: e.target.value.replace(/\D/g, '').slice(-10) })} error={errors.phone} />
+                value={address.phone} onChange={(e) => setAddress({ ...address, phone: toMobile(e.target.value) })} error={errors.phone} />
               <Field label="House no., building, street" name="line1" autoComplete="address-line1" className="sm:col-span-2"
                 value={address.line1} onChange={set('line1')} error={errors.line1} />
               <Field label="Area, landmark (optional)" name="line2" autoComplete="address-line2" className="sm:col-span-2"
