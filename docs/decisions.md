@@ -9,3 +9,19 @@
   flowers, bridal essentials, decor and lights). Product photos are icon placeholders until real ones exist.
 - Dependencies: react-router-dom (routing + `.htaccess` rewrite), lucide-react, framer-motion, Tailwind v3.
 - Cart is localStorage only; payment is simulated. Razorpay with server-side verification comes later.
+
+## 2026-12-12 Event bookings, vendor and admin dashboards, dark mode (mock data)
+- Requested out of the usual build order: event bookings, `/vendor` and `/admin` dashboards, and a dark mode toggle.
+- **Bookings:** `/book` form with service, event type, date, time slot, venue, city, guests, budget, name, mobile,
+  email and notes. No payment: the team calls back and quotes. Admin manages them at `/admin/bookings`
+  (status flow new, contacted, quoted, confirmed, completed, cancelled; quote amount; internal notes).
+  Tables `event_services` and `event_bookings` are in `docs/schema.sql`.
+- **Dashboards:** one shared shell (`components/dashboard/DashboardLayout`) with a collapsible sidebar on desktop and a
+  drawer on mobile, plus shared `DataTable`, `StatCard`, `StatusBadge`, `FilterChips`, `PageHeader` and form fields.
+  Dashboards are lazy-loaded so shoppers don't download them.
+- **Auth is mocked:** sign in with `admin@vaibhavam.in` or `vendor@vaibhavam.in` and any password. `RequireRole`
+  guards the routes in the browser only; the PHP API must check roles on every route.
+- **Mock data** is saved in localStorage (`usePersistentState`), so edits survive reloads in one browser.
+- **Dark mode:** Tailwind `darkMode: 'class'`. Theme colours are CSS variables in `src/index.css` with light and dark
+  values; the choice is saved in localStorage (falls back to the system setting) and applied before first paint.
+- No new dependencies.

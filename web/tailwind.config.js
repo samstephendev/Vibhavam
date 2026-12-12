@@ -1,7 +1,11 @@
+// Theme-aware colours read RGB channels from CSS variables so opacity (bg-surface/95) still works.
+const v = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 // Design tokens live here. Flutter (Phase 3) should copy these same values.
 // Colours come from the Vaibhavam logo and company profile.
 export default {
+  darkMode: 'class', // .dark on <html>; light/dark values live as CSS variables in src/index.css
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
@@ -9,20 +13,20 @@ export default {
         primary: {
           DEFAULT: '#E3000F', // Vaibhavam red
           hover: '#C0000D',
-          soft: '#FDE8EA',
+          soft: v('primary-soft'), // light #FDE8EA
         },
         secondary: {
-          DEFAULT: '#1A1A18', // logo black
-          soft: '#F2F2F0',
+          DEFAULT: v('secondary'), // logo black #1A1A18
+          soft: v('secondary-soft'), // light #F2F2F0
         },
-        background: '#FAFAF9',
-        surface: '#FFFFFF',
+        background: v('background'), // light #FAFAF9
+        surface: v('surface'), // light #FFFFFF
         ink: {
-          DEFAULT: '#1A1A18',
-          muted: '#6B6B66',
+          DEFAULT: v('ink'), // light #1A1A18
+          muted: v('ink-muted'), // light #6B6B66
         },
-        line: '#ECECEA',
-        success: '#15803D',
+        line: v('line'), // light #ECECEA
+        success: v('success'), // light #15803D
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

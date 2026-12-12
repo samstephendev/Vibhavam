@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Logo from '../../../components/Logo';
 import { categories } from '../data/categories';
 import { store } from '../data/store';
 
@@ -10,7 +11,7 @@ export default function Footer() {
     <footer className="mt-16 border-t border-line bg-surface">
       <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
-          <img src="/images/vaibhavam-logo.png" alt="Vaibhavam event architects" className="h-10 w-auto" />
+          <Logo className="h-10 w-auto" />
           <p className="mt-4 max-w-sm text-sm text-ink-muted">
             Wedding and event essentials from the team that has planned celebrations across Madurai since 2005.
           </p>

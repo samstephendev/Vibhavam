@@ -43,7 +43,7 @@ export default function ShopPage() {
 
   const chip = (active: boolean) =>
     `shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition ${
-      active ? 'border-secondary bg-secondary text-white' : 'border-line bg-surface hover:border-ink'
+      active ? 'border-secondary bg-secondary text-white dark:border-ink dark:bg-ink dark:text-background' : 'border-line bg-surface hover:border-ink'
     }`;
 
   return (
