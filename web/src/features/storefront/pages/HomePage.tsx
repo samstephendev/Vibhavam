@@ -72,7 +72,7 @@ export default function HomePage() {
           <p className="mt-2 text-sm text-ink-muted sm:text-base">
             Our team designs and runs weddings, conferences and celebrations end to end. Call us and we will plan it with you.
           </p>
-          <Button to={`tel:+91${store.phones[0].replace(/\s/g, '')}`} variant="dark" className="mt-6">
+          <Button to={`tel:+91${store.phones[0].replace(/\D/g, '').slice(-10)}`} variant="dark" className="mt-6">
             <Phone className="h-4 w-4" /> Call {store.phones[0]}
           </Button>
         </div>

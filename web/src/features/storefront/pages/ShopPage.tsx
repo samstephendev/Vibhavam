@@ -72,7 +72,7 @@ export default function ShopPage() {
           In stock only
         </label>
         <div className="flex items-center gap-3">
-          <span className="text-sm text-ink-muted">{loading ? '…' : `${list.length} items`}</span>
+          <span className="text-sm text-ink-muted">{loading ? '…' : `${list.length} ${list.length === 1 ? 'item' : 'items'}`}</span>
           <select
             value={sort}
             onChange={(e) => update('sort', e.target.value === 'popular' ? null : e.target.value)}

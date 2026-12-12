@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../../../components/Button';
 import Field from '../../../components/Field';
+import { isEmail } from '../../../lib/validate';
 import AuthCard from '../components/AuthCard';
 import PasswordField from '../components/PasswordField';
 
@@ -13,7 +14,7 @@ export default function LoginPage() {
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(email.trim()) || !password) {
+    if (!isEmail(email) || !password) {
       setError('Enter your email and password.');
       return;
     }

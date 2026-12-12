@@ -4,8 +4,16 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 
 export default function SearchBox({ className = '' }: { className?: string }) {
   const [params] = useSearchParams();
-  const [q, setQ] = useState(params.get('q') ?? '');
+  const urlQ = params.get('q') ?? '';
+  const [q, setQ] = useState(urlQ);
+  const [seenQ, setSeenQ] = useState(urlQ);
   const navigate = useNavigate();
+
+  // Show the current search (or clear it) when the URL changes.
+  if (urlQ !== seenQ) {
+    setSeenQ(urlQ);
+    setQ(urlQ);
+  }
 
   function submit(e: FormEvent) {
     e.preventDefault();

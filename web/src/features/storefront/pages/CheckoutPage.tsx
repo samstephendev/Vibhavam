@@ -60,7 +60,11 @@ export default function CheckoutPage() {
         address: { ...form, phone: normalizePhone(form.phone) },
         created_at: new Date().toISOString(),
       };
-      sessionStorage.setItem('vaibhavam.lastOrder', JSON.stringify(order));
+      try {
+        sessionStorage.setItem('vaibhavam.lastOrder', JSON.stringify(order));
+      } catch {
+        // Storage full or blocked: the confirmation page still shows the order number.
+      }
       clear();
       navigate(`/order/${order.order_number}`, { replace: true });
     }, 900);

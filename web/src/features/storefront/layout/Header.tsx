@@ -1,5 +1,5 @@
 import { ShoppingBag, User } from 'lucide-react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useCart } from '../cart/CartContext';
 import SearchBox from './SearchBox';
 
@@ -25,9 +25,9 @@ export default function Header() {
         </Link>
         <nav className="hidden items-center gap-1 lg:flex">
           {nav.map((n) => (
-            <NavLink key={n.to} to={n.to} className="rounded-full px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink">
+            <Link key={n.to} to={n.to} className="rounded-full px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink">
               {n.label}
-            </NavLink>
+            </Link>
           ))}
         </nav>
         <SearchBox className="ml-auto hidden w-72 md:block" />

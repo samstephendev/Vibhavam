@@ -33,8 +33,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>(load);
 
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify(lines));
+    try {
+      localStorage.setItem(KEY, JSON.stringify(lines));
+    } catch {
+      // Storage blocked: the cart still works for this visit.
+    }
   }, [lines]);
+
+  // Keep carts in other open tabs in step.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === KEY) setLines(load());
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   const value = useMemo<CartValue>(() => {
     const items = lines
@@ -51,9 +64,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       subtotal: items.reduce((n, i) => n + i.product.price * i.quantity, 0),
       add: (productId, qty = 1) =>
         setLines((prev) => {
+          const stock = productById(productId)?.stock ?? 0;
           const found = prev.find((l) => l.product_id === productId);
-          if (!found) return [...prev, { product_id: productId, quantity: qty }];
-          return prev.map((l) => (l.product_id === productId ? { ...l, quantity: l.quantity + qty } : l));
+          if (!found) return [...prev, { product_id: productId, quantity: Math.min(qty, stock) }];
+          return prev.map((l) => (l.product_id === productId ? { ...l, quantity: Math.min(l.quantity + qty, stock) } : l));
         }),
       setQuantity,
       remove: (productId) => setLines((prev) => prev.filter((l) => l.product_id !== productId)),
@@ -64,6 +78,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useCart(): CartValue {
   const ctx = useContext(CartContext);
   if (!ctx) throw new Error('useCart must be used inside CartProvider');

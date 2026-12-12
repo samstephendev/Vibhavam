@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../../../components/Button';
 import Field from '../../../components/Field';
+import { isEmail } from '../../../lib/validate';
 import AuthCard from '../components/AuthCard';
 import PasswordField from '../components/PasswordField';
 
@@ -16,7 +17,7 @@ export default function RegisterPage() {
     e.preventDefault();
     const found: Partial<Form> = {};
     if (form.name.trim().length < 2) found.name = 'Enter your name';
-    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) found.email = 'Enter a valid email';
+    if (!isEmail(form.email)) found.email = 'Enter a valid email';
     if (form.password.length < 8) found.password = 'Use at least 8 characters';
     setErrors(found);
     setDone(Object.keys(found).length === 0);
