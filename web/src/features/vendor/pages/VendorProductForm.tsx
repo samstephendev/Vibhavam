@@ -1,5 +1,5 @@
 import { ArrowLeft, ImagePlus, X } from 'lucide-react';
-import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Button from '../../../components/Button';
 import EmptyState from '../../../components/EmptyState';
@@ -34,7 +34,9 @@ export default function VendorProductForm() {
   const [images, setImages] = useState<{ file: File; url: string }[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  useEffect(() => () => images.forEach((i) => URL.revokeObjectURL(i.url)), [images]);
+  // Free preview URLs when a photo is removed (below) or when leaving the page.
+  const urls = useRef<string[]>([]);
+  useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), []);
 
   if (id && !existing) {
     return <EmptyState icon={<ImagePlus className="h-6 w-6" />} title="Product not found" text="It is not one of your products." action={<Button to="/vendor/products">Your products</Button>} />;
@@ -51,7 +53,10 @@ export default function VendorProductForm() {
       return;
     }
     setErrors((x) => ({ ...x, images: '' }));
-    setImages((cur) => [...cur, ...files.map((file) => ({ file, url: URL.createObjectURL(file) }))].slice(0, 6));
+    const room = Math.max(0, 6 - images.length);
+    const added = files.slice(0, room).map((file) => ({ file, url: URL.createObjectURL(file) }));
+    urls.current.push(...added.map((a) => a.url));
+    setImages((cur) => [...cur, ...added]);
   }
 
   function save(e: FormEvent) {
@@ -63,7 +68,7 @@ export default function VendorProductForm() {
     if (form.name.trim().length < 3) errs.name = 'Enter a product name.';
     if (!(price > 0)) errs.price = 'Enter a price in rupees.';
     if (!(mrp >= price)) errs.mrp = 'MRP must be the same as or more than the price.';
-    if (!Number.isInteger(stock) || stock < 0) errs.stock = 'Enter a whole number, 0 or more.';
+    if (form.stock.trim() === '' || !Number.isInteger(stock) || stock < 0) errs.stock = 'Enter a whole number, 0 or more.';
     if (form.short_description.trim().length < 5) errs.short_description = 'Add a one-line description.';
     setErrors(errs);
     if (Object.keys(errs).length) return;
@@ -113,7 +118,7 @@ export default function VendorProductForm() {
               {images.map((img) => (
                 <div key={img.url} className="relative aspect-square overflow-hidden rounded-control border border-line">
                   <img src={img.url} alt="" className="h-full w-full object-cover" />
-                  <button type="button" onClick={() => setImages((cur) => cur.filter((x) => x !== img))} className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-white" aria-label="Remove photo">
+                  <button type="button" onClick={() => { URL.revokeObjectURL(img.url); setImages((cur) => cur.filter((x) => x !== img)); }} className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-white" aria-label="Remove photo">
                     <X className="h-3.5 w-3.5" />
                   </button>
                 </div>

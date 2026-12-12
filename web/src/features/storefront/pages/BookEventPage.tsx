@@ -54,6 +54,7 @@ export default function BookEventPage() {
     notes: '',
   });
   const [errors, setErrors] = useState<Partial<Form>>({});
+  const [saveError, setSaveError] = useState('');
   const [sent, setSent] = useState<EventBooking | null>(null);
   const [settings] = useSettings();
 
@@ -92,7 +93,13 @@ export default function BookEventPage() {
       admin_notes: '',
       created_at: todayISO(),
     };
-    localStorage.setItem(BOOKINGS_KEY, JSON.stringify([booking, ...all]));
+    try {
+      localStorage.setItem(BOOKINGS_KEY, JSON.stringify([booking, ...all]));
+    } catch {
+      setSaveError(`Could not send your request. Please call us on ${store.phones[0]}.`);
+      return;
+    }
+    setSaveError('');
     setSent(booking);
     window.scrollTo(0, 0);
   }
@@ -155,6 +162,7 @@ export default function BookEventPage() {
             <TextareaField label="Anything else? (optional)" name="notes" placeholder="Theme, colours, rituals, must-haves…" value={form.notes} onChange={set('notes')} error={errors.notes} />
           </fieldset>
 
+          {saveError && <p className="text-sm text-primary" role="alert">{saveError}</p>}
           <Button type="submit" className="w-full sm:w-auto"><CalendarCheck className="h-4 w-4" /> Send booking request</Button>
         </form>
       </div>

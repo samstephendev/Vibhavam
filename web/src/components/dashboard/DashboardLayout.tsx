@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronsLeft, ChevronsRight, LogOut, Menu, Store, X, type LucideIcon } from 'lucide-react';
 import { Suspense, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../lib/auth';
 import { usePersistentState } from '../../lib/usePersistentState';
 import Logo from '../Logo';
@@ -20,11 +20,7 @@ export default function DashboardLayout({ area, nav }: { area: string; nav: NavI
   const [collapsed, setCollapsed] = usePersistentState('vaibhavam.sidebarCollapsed', false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
-  // The drawer remembers the page it was opened on, so navigating closes it.
-  const [drawerPath, setDrawerPath] = useState<string | null>(null);
-  const drawer = drawerPath === pathname;
-  const setDrawer = (open: boolean) => setDrawerPath(open ? pathname : null);
+  const [drawer, setDrawer] = useState(false);
 
   function signOut() {
     logout();
@@ -39,6 +35,7 @@ export default function DashboardLayout({ area, nav }: { area: string; nav: NavI
           to={to}
           end={end}
           title={compact ? label : undefined}
+          onClick={() => setDrawer(false)}
           className={({ isActive }) =>
             `flex h-11 items-center gap-3 rounded-control px-3 text-sm font-medium transition ${
               isActive ? 'bg-primary-soft text-primary dark:text-red-300' : 'text-ink-muted hover:bg-secondary-soft hover:text-ink'
@@ -52,6 +49,7 @@ export default function DashboardLayout({ area, nav }: { area: string; nav: NavI
       <Link
         to="/"
         title={compact ? 'View store' : undefined}
+        onClick={() => setDrawer(false)}
         className={`mt-auto flex h-11 items-center gap-3 rounded-control px-3 text-sm font-medium text-ink-muted hover:bg-secondary-soft hover:text-ink ${compact ? 'justify-center px-0' : ''}`}
       >
         <Store className="h-5 w-5 shrink-0" />

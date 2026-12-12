@@ -15,8 +15,13 @@ import { useBookings } from '../../../lib/mock/useMockData';
 import { formatMoney } from '../../../lib/money';
 import type { BookingStatus } from '../../../lib/types';
 
+/** Keyed by id so the form resets when moving between bookings. */
 export default function AdminBookingDetail() {
   const { id } = useParams();
+  return <BookingDetail key={id} id={id} />;
+}
+
+function BookingDetail({ id }: { id?: string }) {
   const [bookings, setBookings] = useBookings();
   const booking = bookings.find((b) => String(b.id) === id);
   const [status, setStatus] = useState<BookingStatus>(booking?.status ?? 'new');

@@ -6,7 +6,7 @@ CREATE TABLE users (
   id            BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name          VARCHAR(120) NOT NULL,
   email         VARCHAR(254) NOT NULL UNIQUE,
-  phone         VARCHAR(15)  NULL,
+  phone         VARCHAR(16)  NULL, -- E.164: + and up to 15 digits
   password_hash VARCHAR(255) NOT NULL,
   role          ENUM('customer','vendor','admin') NOT NULL DEFAULT 'customer',
   is_active     TINYINT(1) NOT NULL DEFAULT 1,
@@ -97,7 +97,8 @@ CREATE TABLE event_services (
   starting_price BIGINT UNSIGNED NOT NULL,
   currency       CHAR(3) NOT NULL DEFAULT 'INR',
   is_active      TINYINT(1) NOT NULL DEFAULT 1,
-  FOREIGN KEY (vendor_id) REFERENCES vendors(id)
+  FOREIGN KEY (vendor_id) REFERENCES vendors(id),
+  UNIQUE KEY uq_service_vendor (id, vendor_id) -- lets bookings check the vendor owns the service
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Booking requests from the "Book an event" page. Guests may book without an account.
@@ -116,7 +117,7 @@ CREATE TABLE event_bookings (
   budget         BIGINT UNSIGNED NOT NULL,
   currency       CHAR(3) NOT NULL DEFAULT 'INR',
   contact_name   VARCHAR(120) NOT NULL,
-  phone          VARCHAR(15) NOT NULL,
+  phone          VARCHAR(16) NOT NULL,
   email          VARCHAR(254) NOT NULL,
   notes          TEXT NULL,
   status         ENUM('new','contacted','quoted','confirmed','completed','cancelled') NOT NULL DEFAULT 'new',
@@ -125,7 +126,7 @@ CREATE TABLE event_bookings (
   created_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id),
   FOREIGN KEY (vendor_id) REFERENCES vendors(id),
-  FOREIGN KEY (service_id) REFERENCES event_services(id),
+  FOREIGN KEY (service_id, vendor_id) REFERENCES event_services(id, vendor_id),
   INDEX idx_bookings_status_date (status, event_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
