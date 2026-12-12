@@ -5,10 +5,10 @@ import { useMockLoading } from '../../../lib/useMockLoading';
 import { ProductGrid } from '../components/ProductCard';
 import { categories } from '../data/categories';
 import { products } from '../data/products';
+import { eventServices } from '../../../lib/mock/services';
 import { store } from '../data/store';
 
 const categoryIcons = [Mail, Gift, Package, Flower2, Sparkles, Lamp];
-const services = ['Wedding planning', 'Theme weddings', 'Mandap & stage décor', 'Photo & video', 'Corporate events', 'Birthday parties'];
 
 export default function HomePage() {
   const loading = useMockLoading();
@@ -70,17 +70,22 @@ export default function HomePage() {
         <div>
           <h2 className="text-xl font-bold sm:text-2xl">Planning the whole event?</h2>
           <p className="mt-2 text-sm text-ink-muted sm:text-base">
-            Our team designs and runs weddings, conferences and celebrations end to end. Call us and we will plan it with you.
+            Our team designs and runs weddings, conferences and celebrations end to end. Send a booking request or call us and we will plan it with you.
           </p>
-          <Button to={`tel:+91${store.phones[0].replace(/\D/g, '').slice(-10)}`} variant="dark" className="mt-6">
-            <Phone className="h-4 w-4" /> Call {store.phones[0]}
-          </Button>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button to="/book">Book an event <ArrowRight className="h-4 w-4" /></Button>
+            <a href={`tel:+91${store.phones[0].replace(/\D/g, '').slice(-10)}`} className="inline-flex h-11 items-center gap-2 rounded-control border border-line px-5 text-sm font-semibold hover:border-ink">
+              <Phone className="h-4 w-4" /> Call {store.phones[0]}
+            </a>
+          </div>
         </div>
         <ul className="grid grid-cols-2 gap-3">
-          {services.map((s) => (
-            <li key={s} className="flex items-center gap-2 rounded-control bg-background px-3 py-3 text-sm">
-              <span className="h-2 w-2 shrink-0 rotate-45 bg-primary" aria-hidden />
-              {s}
+          {eventServices.map((s) => (
+            <li key={s.id}>
+              <Link to={`/book?service=${s.slug}`} className="flex items-center gap-2 rounded-control bg-background px-3 py-3 text-sm transition hover:text-primary">
+                <span className="h-2 w-2 shrink-0 rotate-45 bg-primary" aria-hidden />
+                {s.name}
+              </Link>
             </li>
           ))}
         </ul>
