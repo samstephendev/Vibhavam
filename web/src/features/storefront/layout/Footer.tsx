@@ -1,29 +1,29 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Logo from '../../../components/Logo';
-import { categories } from '../data/categories';
+import { useServices } from '../../../lib/mock/useMockData';
 import { store } from '../data/store';
 
 const YEAR = new Date().getFullYear();
 
 export default function Footer() {
+  const [services] = useServices();
   return (
     <footer className="mt-16 border-t border-line bg-surface">
       <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
           <Logo className="h-10 w-auto" />
           <p className="mt-4 max-w-sm text-sm text-ink-muted">
-            Wedding and event essentials from the team that has planned celebrations across Madurai since 2005.
+            Weddings, conferences, exhibitions and celebrations, planned and run by the Madurai team behind them since 2005.
           </p>
         </div>
         <div>
-          <h3 className="text-sm font-semibold">Shop</h3>
+          <h3 className="text-sm font-semibold">Services</h3>
           <ul className="mt-3 space-y-2 text-sm text-ink-muted">
-            {categories.map((c) => (
-              <li key={c.id}>
-                <Link to={`/shop?category=${c.slug}`} className="hover:text-ink">{c.name}</Link>
-              </li>
+            {services.filter((s) => s.is_active).slice(0, 6).map((s) => (
+              <li key={s.id}><Link to={`/services/${s.slug}`} className="hover:text-ink">{s.name}</Link></li>
             ))}
+            <li><Link to="/services" className="font-medium text-primary hover:underline">All services</Link></li>
           </ul>
         </div>
         <div>

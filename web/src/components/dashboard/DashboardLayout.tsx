@@ -48,12 +48,12 @@ export default function DashboardLayout({ area, nav }: { area: string; nav: NavI
       ))}
       <Link
         to="/"
-        title={compact ? 'View store' : undefined}
+        title={compact ? 'View site' : undefined}
         onClick={() => setDrawer(false)}
         className={`mt-auto flex h-11 items-center gap-3 rounded-control px-3 text-sm font-medium text-ink-muted hover:bg-secondary-soft hover:text-ink ${compact ? 'justify-center px-0' : ''}`}
       >
         <Store className="h-5 w-5 shrink-0" />
-        {!compact && 'View store'}
+        {!compact && 'View site'}
       </Link>
     </nav>
   );

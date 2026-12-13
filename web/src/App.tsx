@@ -1,36 +1,32 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
-import StoreLayout from './features/storefront/layout/StoreLayout';
-import HomePage from './features/storefront/pages/HomePage';
-import ShopPage from './features/storefront/pages/ShopPage';
-import ProductPage from './features/storefront/pages/ProductPage';
-import CartPage from './features/storefront/pages/CartPage';
-import CheckoutPage from './features/storefront/pages/CheckoutPage';
-import OrderConfirmedPage from './features/storefront/pages/OrderConfirmedPage';
-import LoginPage from './features/storefront/pages/LoginPage';
-import RegisterPage from './features/storefront/pages/RegisterPage';
-import NotFoundPage from './features/storefront/pages/NotFoundPage';
-import BookEventPage from './features/storefront/pages/BookEventPage';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import RequireRole from './components/RequireRole';
 import Skeleton from './components/Skeleton';
+import StoreLayout from './features/storefront/layout/StoreLayout';
+import AboutPage from './features/storefront/pages/AboutPage';
+import BookEventPage from './features/storefront/pages/BookEventPage';
+import HomePage from './features/storefront/pages/HomePage';
+import LoginPage from './features/storefront/pages/LoginPage';
+import NotFoundPage from './features/storefront/pages/NotFoundPage';
+import PastEventsPage from './features/storefront/pages/PastEventsPage';
+import RegisterPage from './features/storefront/pages/RegisterPage';
+import ServiceDetailPage from './features/storefront/pages/ServiceDetailPage';
+import ServicesPage from './features/storefront/pages/ServicesPage';
+
+// Dashboards load on demand, so website visitors never download them.
 const AdminLayout = lazy(() => import('./features/admin/AdminLayout'));
-const AdminOverview = lazy(() => import('./features/admin/pages/AdminOverview'));
-const AdminBookings = lazy(() => import('./features/admin/pages/AdminBookings'));
-const AdminBookingDetail = lazy(() => import('./features/admin/pages/AdminBookingDetail'));
-const AdminOrders = lazy(() => import('./features/admin/pages/AdminOrders'));
-const AdminProducts = lazy(() => import('./features/admin/pages/AdminProducts'));
-const AdminCategories = lazy(() => import('./features/admin/pages/AdminCategories'));
 const AdminVendors = lazy(() => import('./features/admin/pages/AdminVendors'));
 const AdminUsers = lazy(() => import('./features/admin/pages/AdminUsers'));
 const AdminSettings = lazy(() => import('./features/admin/pages/AdminSettings'));
 const VendorLayout = lazy(() => import('./features/vendor/VendorLayout'));
-const VendorOverview = lazy(() => import('./features/vendor/pages/VendorOverview'));
-const VendorProducts = lazy(() => import('./features/vendor/pages/VendorProducts'));
-const VendorProductForm = lazy(() => import('./features/vendor/pages/VendorProductForm'));
-const VendorOrders = lazy(() => import('./features/vendor/pages/VendorOrders'));
 const VendorEarnings = lazy(() => import('./features/vendor/pages/VendorEarnings'));
+// Shared by admin and vendor; `mode` decides what each one sees.
+const BookingsOverview = lazy(() => import('./components/bookings/BookingsOverview'));
+const BookingsList = lazy(() => import('./components/bookings/BookingsList'));
+const BookingDetail = lazy(() => import('./components/bookings/BookingDetail'));
+const ServicesList = lazy(() => import('./components/services/ServicesList'));
+const ServiceForm = lazy(() => import('./components/services/ServiceForm'));
 
-// Dashboards load on demand, so shoppers never download them.
 const dashboardFallback = (
   <div className="mx-auto max-w-6xl space-y-4 p-6">
     <Skeleton className="h-8 w-48" />
@@ -44,35 +40,37 @@ export default function App() {
       <Routes>
         <Route element={<StoreLayout />}>
           <Route index element={<HomePage />} />
-          <Route path="shop" element={<ShopPage />} />
-          <Route path="product/:slug" element={<ProductPage />} />
-          <Route path="cart" element={<CartPage />} />
-          <Route path="checkout" element={<CheckoutPage />} />
-          <Route path="order/:orderNumber" element={<OrderConfirmedPage />} />
+          <Route path="services" element={<ServicesPage />} />
+          <Route path="services/:slug" element={<ServiceDetailPage />} />
+          <Route path="past-events" element={<PastEventsPage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="book" element={<BookEventPage />} />
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />
-          <Route path="book" element={<BookEventPage />} />
+          {/* Old shop links point to services now. */}
+          <Route path="shop" element={<Navigate to="/services" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
 
         <Route path="admin" element={<RequireRole roles={['admin']}><AdminLayout /></RequireRole>}>
-          <Route index element={<AdminOverview />} />
-          <Route path="bookings" element={<AdminBookings />} />
-          <Route path="bookings/:id" element={<AdminBookingDetail />} />
-          <Route path="orders" element={<AdminOrders />} />
-          <Route path="products" element={<AdminProducts />} />
-          <Route path="categories" element={<AdminCategories />} />
+          <Route index element={<BookingsOverview mode="admin" />} />
+          <Route path="bookings" element={<BookingsList mode="admin" />} />
+          <Route path="bookings/:id" element={<BookingDetail mode="admin" />} />
+          <Route path="services" element={<ServicesList mode="admin" />} />
+          <Route path="services/new" element={<ServiceForm mode="admin" />} />
+          <Route path="services/:id" element={<ServiceForm mode="admin" />} />
           <Route path="vendors" element={<AdminVendors />} />
           <Route path="users" element={<AdminUsers />} />
           <Route path="settings" element={<AdminSettings />} />
         </Route>
 
         <Route path="vendor" element={<RequireRole roles={['vendor']}><VendorLayout /></RequireRole>}>
-          <Route index element={<VendorOverview />} />
-          <Route path="products" element={<VendorProducts />} />
-          <Route path="products/new" element={<VendorProductForm />} />
-          <Route path="products/:id" element={<VendorProductForm />} />
-          <Route path="orders" element={<VendorOrders />} />
+          <Route index element={<BookingsOverview mode="vendor" />} />
+          <Route path="bookings" element={<BookingsList mode="vendor" />} />
+          <Route path="bookings/:id" element={<BookingDetail mode="vendor" />} />
+          <Route path="services" element={<ServicesList mode="vendor" />} />
+          <Route path="services/new" element={<ServiceForm mode="vendor" />} />
+          <Route path="services/:id" element={<ServiceForm mode="vendor" />} />
           <Route path="earnings" element={<VendorEarnings />} />
         </Route>
       </Routes>

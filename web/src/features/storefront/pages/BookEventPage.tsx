@@ -8,8 +8,7 @@ import TextareaField from '../../../components/TextareaField';
 import { useAuth } from '../../../lib/auth';
 import { eventTypes, timeSlots } from '../../../lib/bookingStatus';
 import { BOOKINGS_KEY, mockBookings } from '../../../lib/mock/bookings';
-import { eventServices } from '../../../lib/mock/services';
-import { useSettings } from '../../../lib/mock/useMockData';
+import { useServices, useSettings } from '../../../lib/mock/useMockData';
 import { formatMoney } from '../../../lib/money';
 import type { EventBooking } from '../../../lib/types';
 import { readStored } from '../../../lib/usePersistentState';
@@ -38,9 +37,11 @@ function validate(f: Form): Partial<Form> {
 export default function BookEventPage() {
   const [params] = useSearchParams();
   const { user } = useAuth();
+  const [allServices] = useServices();
+  const eventServices = allServices.filter((s) => s.is_active);
   const preset = eventServices.find((s) => s.slug === params.get('service')) ?? eventServices[0];
   const [form, setForm] = useState<Form>({
-    service_id: String(preset.id),
+    service_id: String(preset?.id ?? ''),
     event_type: 'Wedding',
     event_date: '',
     time_slot: 'full-day',
@@ -59,13 +60,13 @@ export default function BookEventPage() {
   const [settings] = useSettings();
 
   const set = (k: keyof Form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }));
-  const service = eventServices.find((s) => String(s.id) === form.service_id)!;
+  const service = eventServices.find((s) => String(s.id) === form.service_id) ?? preset;
 
   function submit(e: FormEvent) {
     e.preventDefault();
     const errs = validate(form);
     setErrors(errs);
-    if (Object.keys(errs).length) return;
+    if (Object.keys(errs).length || !service) return;
 
     // Mock: saved in this browser so it shows up in the admin panel. Later: POST /api/bookings.
     const all = readStored<EventBooking[]>(BOOKINGS_KEY, mockBookings);
@@ -90,6 +91,8 @@ export default function BookEventPage() {
       notes: form.notes.trim(),
       status: 'new',
       quoted_amount: null,
+      vendor_earning: null,
+      platform_fee: null,
       admin_notes: '',
       created_at: todayISO(),
     };
@@ -104,7 +107,7 @@ export default function BookEventPage() {
     window.scrollTo(0, 0);
   }
 
-  if (!settings.accept_bookings) {
+  if (!settings.accept_bookings || !service) {
     return (
       <div className="container-page flex justify-center pt-10 sm:pt-16">
         <div className="card w-full max-w-lg p-6 text-center sm:p-10">
@@ -169,7 +172,7 @@ export default function BookEventPage() {
 
       <aside className="card space-y-4 p-6 lg:sticky lg:top-28">
         <h2 className="font-semibold">{service.name}</h2>
-        <p className="text-sm text-ink-muted">{service.description}</p>
+        <p className="text-sm text-ink-muted">{service.summary}</p>
         <p className="text-sm">Starts from <span className="font-semibold">{formatMoney(service.starting_price)}</span></p>
         <div className="border-t border-line pt-4 text-sm text-ink-muted">
           <p>Prefer to talk?</p>
