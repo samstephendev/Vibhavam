@@ -76,8 +76,11 @@ export interface EventBooking {
 
 // ---- Portfolio ----
 
+export type PortfolioCategory = 'corporate' | 'government' | 'education' | 'community';
+
 export interface PastEvent {
   id: number;
+  category: PortfolioCategory;
   title: string;
   kind: string; // e.g. Conference, Inauguration
   place: string;

@@ -100,11 +100,13 @@ function BookingDetail({ id, mode }: { id?: string; mode: Mode }) {
 
           <section className="card p-5 sm:p-6">
             <h2 className="font-semibold">Contact</h2>
-            <p className="mt-2 text-sm">{booking.contact_name} · {booking.phone} · <span className="break-all">{booking.email}</span></p>
+            <p className="mt-2 text-sm">{booking.contact_name} · {booking.phone} · <span className="break-all">{booking.email || 'no email'}</span></p>
             <div className="mt-4 flex flex-wrap gap-2">
               <a href={`tel:+91${booking.phone}`} className="inline-flex h-10 items-center gap-2 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"><Phone className="h-4 w-4" /> Call</a>
               <a href={wa} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"><MessageCircle className="h-4 w-4" /> WhatsApp</a>
-              <a href={`mailto:${booking.email}`} className="inline-flex h-10 items-center gap-2 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"><Mail className="h-4 w-4" /> Email</a>
+              {booking.email && (
+                <a href={`mailto:${booking.email}`} className="inline-flex h-10 items-center gap-2 rounded-control border border-line px-4 text-sm font-semibold hover:border-ink"><Mail className="h-4 w-4" /> Email</a>
+              )}
             </div>
           </section>
         </div>

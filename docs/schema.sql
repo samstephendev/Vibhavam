@@ -59,7 +59,7 @@ CREATE TABLE event_bookings (
   currency       CHAR(3) NOT NULL DEFAULT 'INR',
   contact_name   VARCHAR(120) NOT NULL,
   phone          VARCHAR(16) NOT NULL,
-  email          VARCHAR(254) NOT NULL,
+  email          VARCHAR(254) NULL, -- the short enquiry form asks only for a phone number
   notes          TEXT NULL,
   status         ENUM('new','contacted','quoted','confirmed','completed','cancelled') NOT NULL DEFAULT 'new',
   quoted_amount  BIGINT UNSIGNED NULL,
@@ -82,6 +82,7 @@ CREATE TABLE store_settings (
 -- Past events shown on the website (portfolio).
 CREATE TABLE past_events (
   id    INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  category ENUM('corporate','government','education','community') NOT NULL,
   kind  VARCHAR(40) NOT NULL,
   title VARCHAR(200) NOT NULL,
   place VARCHAR(120) NOT NULL,
