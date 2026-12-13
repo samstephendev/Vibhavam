@@ -8,7 +8,8 @@ import BookEventPage from './features/storefront/pages/BookEventPage';
 import HomePage from './features/storefront/pages/HomePage';
 import LoginPage from './features/storefront/pages/LoginPage';
 import NotFoundPage from './features/storefront/pages/NotFoundPage';
-import PastEventsPage from './features/storefront/pages/PastEventsPage';
+import PortfolioPage from './features/storefront/pages/PortfolioPage';
+import ContactPage from './features/storefront/pages/ContactPage';
 import RegisterPage from './features/storefront/pages/RegisterPage';
 import ServiceDetailPage from './features/storefront/pages/ServiceDetailPage';
 import ServicesPage from './features/storefront/pages/ServicesPage';
@@ -42,7 +43,9 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="services" element={<ServicesPage />} />
           <Route path="services/:slug" element={<ServiceDetailPage />} />
-          <Route path="past-events" element={<PastEventsPage />} />
+          <Route path="portfolio" element={<PortfolioPage />} />
+          <Route path="past-events" element={<Navigate to="/portfolio" replace />} />
+          <Route path="contact" element={<ContactPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="book" element={<BookEventPage />} />
           <Route path="login" element={<LoginPage />} />
