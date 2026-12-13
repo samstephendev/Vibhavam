@@ -39,6 +39,7 @@ export default function EnquiryForm() {
 
   function submit(e: FormEvent) {
     e.preventDefault();
+    setSaveError('');
     const errs: Partial<Form> = {};
     const guests = Number(form.guests);
     if (form.name.trim().length < 2) errs.name = 'Enter your name.';
@@ -48,7 +49,11 @@ export default function EnquiryForm() {
     if (form.details.length > 1000) errs.details = 'Keep it under 1,000 characters.';
     setErrors(errs);
     const service = services.find((s) => String(s.id) === form.service_id);
-    if (Object.keys(errs).length || !service) return;
+    if (Object.keys(errs).length) return;
+    if (!service) {
+      setSaveError('Please pick a service from the list.');
+      return;
+    }
     try {
       const b = saveBooking({
         user_id: user?.id ?? null,

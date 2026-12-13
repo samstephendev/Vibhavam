@@ -27,10 +27,18 @@ export default function ServicesMenu() {
   }, [open]);
 
   return (
-    <div ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+    <div
+      ref={ref}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      // Close when keyboard focus leaves the menu.
+      onBlur={(e) => !ref.current?.contains(e.relatedTarget as Node | null) && setOpen(false)}
+    >
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        // Opens on click too (hover already opened it on desktop); Escape or clicking outside closes it.
+        onClick={() => setOpen(true)}
         aria-expanded={open}
         className={`flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition ${active ? 'text-primary' : 'text-ink-muted hover:text-ink'}`}
       >
