@@ -12,9 +12,11 @@ const seeds: Seed[] = [
   [4, 'Reception', '2027-02-15', 'evening', 'Madurai Residency Hall', 'Madurai', 800, 250000, 'Priya Raman', '9876543210', 'new', null, 'Same couple as the 14 Feb wedding.'],
   [1, 'Wedding', '2026-11-30', 'full-day', 'Sri Meenakshi Mahal', 'Dindigul', 600, 900000, 'Arun Prakash', '9003311224', 'completed', 880000, ''],
   [3, 'Housewarming', '2026-12-20', 'morning', 'New house, KK Nagar', 'Madurai', 120, 120000, 'Lakshmi Narayanan', '9566778899', 'cancelled', null, 'Postponed to next year.'],
+  [7, 'Conference', '2027-02-06', 'full-day', 'Madurai Kamaraj University Auditorium', 'Madurai', 500, 800000, 'IMA Madurai (Dr Senthil)', '9842011223', 'quoted', 760000, 'Two-day doctors conference, need LED wall and help desk.'],
+  [11, 'Annual day', '2027-01-30', 'evening', 'School grounds', 'Madurai', 1500, 350000, 'St. Mary\'s School (Principal)', '9488001122', 'confirmed', 330000, 'Stage for 40 performances, sound and lights.'],
 ];
 
-const created = ['2026-12-11', '2026-12-09', '2026-12-08', '2026-12-12', '2026-12-12', '2026-12-10', '2026-10-15', '2026-11-20'];
+const created = ['2026-12-11', '2026-12-09', '2026-12-08', '2026-12-12', '2026-12-12', '2026-12-10', '2026-10-15', '2026-11-20', '2026-12-05', '2026-12-01'];
 
 export const mockBookings: EventBooking[] = seeds.map(([service_id, event_type, event_date, time_slot, venue, city, guests, budget, contact_name, phone, status, quote, notes], i) => ({
   id: i + 1,
@@ -36,6 +38,8 @@ export const mockBookings: EventBooking[] = seeds.map(([service_id, event_type, 
   notes,
   status,
   quoted_amount: quote === null ? null : quote * 100,
+  vendor_earning: quote === null ? null : quote * 100, // 0% commission in Phase 1
+  platform_fee: quote === null ? null : 0,
   admin_notes: '',
   created_at: created[i],
 }));

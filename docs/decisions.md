@@ -25,3 +25,14 @@
 - **Dark mode:** Tailwind `darkMode: 'class'`. Theme colours are CSS variables in `src/index.css` with light and dark
   values; the choice is saved in localStorage (falls back to the system setting) and applied before first paint.
 - No new dependencies.
+
+## 2026-12-13 Refocused on event management (shop removed)
+- Vaibhavam is an event management company. Retail items (wedding cards, return gifts, flowers) belong to the sister
+  company Kothai Pookadai, so the shop, cart, checkout, products and orders were removed from this site and schema.
+- Website: home (hero, services, how booking works, past events, sister companies), `/services`, `/services/:slug`,
+  `/past-events`, `/about`, `/book`. Content comes from the company profile. `/shop` redirects to `/services`.
+- Admin: Overview, Event bookings, Services (add/edit/hide), Vendors, Users, Settings.
+- Vendor: Overview, Bookings (own only, cannot cancel or see admin notes), My services, Earnings (from confirmed and
+  completed bookings). Bookings and services pages are shared components with a `mode` prop.
+- Marketplace-ready: services and bookings carry `vendor_id`; bookings keep `quoted_amount`, `vendor_earning` and
+  `platform_fee`. Starting prices are placeholders to confirm with the owner.

@@ -1,0 +1,40 @@
+import { Mail, MapPin, Phone } from 'lucide-react';
+import Button from '../../../components/Button';
+import SisterCompanies from '../components/SisterCompanies';
+import { store } from '../data/store';
+
+export default function AboutPage() {
+  return (
+    <div className="container-page space-y-12 py-8">
+      <section className="grid gap-8 lg:grid-cols-2 lg:items-center">
+        <div>
+          <h1 className="text-2xl font-bold sm:text-3xl">About Vaibhavam</h1>
+          <div className="mt-4 space-y-4 text-ink-muted">
+            <p>
+              Yes Yes Media started in 2005 to organise the unorganised business of wedding decoration and events, then run mostly by
+              mandap owners and small tent operators. We brought in professional planning, innovative designs and new ideas.
+            </p>
+            <p>
+              We started with two people. Today Vaibhavam Event Architects has more than 10 full-time staff and over 100 contract
+              crew, and runs weddings, exhibitions, conferences, religious meetings, government functions and corporate events.
+            </p>
+            <p className="font-medium text-ink">Customer satisfaction is our first principle.</p>
+          </div>
+          <p className="mt-6 text-sm">
+            <span className="font-semibold">G. Jeyakumar</span> <span className="text-ink-muted">· Chief Executive Officer</span>
+          </p>
+        </div>
+        <img src="/images/hero-stage.jpg" alt="A wedding stage set up by Vaibhavam" className="aspect-[4/3] w-full rounded-card object-cover" />
+      </section>
+
+      <SisterCompanies />
+
+      <section className="card grid gap-6 p-6 sm:grid-cols-3 sm:p-8">
+        <div className="flex gap-3 text-sm"><Phone className="h-5 w-5 shrink-0 text-primary" /><div><p className="font-semibold">Call</p><p className="text-ink-muted">{store.phones.join(' · ')}</p></div></div>
+        <div className="flex gap-3 text-sm"><Mail className="h-5 w-5 shrink-0 text-primary" /><div><p className="font-semibold">Email</p><p className="break-all text-ink-muted">{store.email}</p></div></div>
+        <div className="flex gap-3 text-sm"><MapPin className="h-5 w-5 shrink-0 text-primary" /><div><p className="font-semibold">Office</p><p className="text-ink-muted">{store.address}</p></div></div>
+        <div className="sm:col-span-3"><Button to="/book">Book an event</Button></div>
+      </section>
+    </div>
+  );
+}

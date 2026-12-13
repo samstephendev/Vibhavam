@@ -1,9 +1,11 @@
-import type { BookingStatus, OrderStatus } from './types';
+import type { BookingStatus } from './types';
 
 export const bookingStatuses: BookingStatus[] = ['new', 'contacted', 'quoted', 'confirmed', 'completed', 'cancelled'];
-export const orderStatuses: OrderStatus[] = ['pending', 'paid', 'packed', 'shipped', 'delivered', 'cancelled', 'refunded'];
 
-export const eventTypes = ['Wedding', 'Engagement', 'Reception', 'Birthday', 'Housewarming', 'Corporate', 'Other'];
+export const eventTypes = [
+  'Wedding', 'Engagement', 'Reception', 'Sangeet', 'Anniversary', 'Birthday', 'Housewarming',
+  'Conference', 'Seminar', 'Exhibition', 'Product launch', 'Corporate', 'Annual day', 'Religious or public function', 'Other',
+];
 
 export const timeSlots = [
   { value: 'morning', label: 'Morning' },

@@ -2,52 +2,6 @@
 
 export type CurrencyCode = 'INR';
 
-export interface Category {
-  id: number;
-  name: string;
-  slug: string;
-}
-
-export interface Product {
-  id: number;
-  vendor_id: number;
-  category_id: number;
-  name: string;
-  slug: string;
-  short_description: string;
-  description: string;
-  price: number; // paise
-  mrp: number; // paise
-  currency: CurrencyCode;
-  stock: number;
-  is_featured: boolean;
-}
-
-export interface CartLine {
-  product_id: number;
-  quantity: number;
-}
-
-export interface Address {
-  full_name: string;
-  phone: string;
-  line1: string;
-  city: string;
-  state: string;
-  pincode: string;
-}
-
-export interface MockOrder {
-  order_number: string;
-  currency: CurrencyCode;
-  subtotal: number;
-  shipping: number;
-  total: number;
-  item_count: number;
-  address: Address;
-  created_at: string;
-}
-
 // ---- Users and vendors ----
 
 export type Role = 'customer' | 'vendor' | 'admin';
@@ -72,49 +26,25 @@ export interface Vendor {
   created_at: string;
 }
 
-// ---- Orders (one order per checkout, items split by vendor) ----
+// ---- Event services ----
 
-export type OrderStatus = 'pending' | 'paid' | 'packed' | 'shipped' | 'delivered' | 'cancelled' | 'refunded';
-
-export interface OrderItem {
-  id: number;
-  order_id: number;
-  product_id: number;
-  vendor_id: number;
-  name: string;
-  quantity: number;
-  price: number; // paise, per unit
-  vendor_earning: number; // paise, line total minus platform fee
-  platform_fee: number; // paise
-  status: OrderStatus; // fulfillment status for this vendor's item
-}
-
-export interface Order {
-  id: number;
-  order_number: string;
-  user_id: number;
-  customer_name: string;
-  currency: CurrencyCode;
-  subtotal: number;
-  shipping: number;
-  total: number;
-  status: OrderStatus;
-  city: string;
-  created_at: string;
-  items: OrderItem[];
-}
-
-// ---- Event bookings ----
+export type ServiceGroup = 'weddings' | 'corporate' | 'celebrations';
 
 export interface EventService {
   id: number;
   vendor_id: number;
+  group: ServiceGroup;
   name: string;
   slug: string;
+  summary: string; // one line for cards
   description: string;
+  highlights: string[]; // what is included
   starting_price: number; // paise
   currency: CurrencyCode;
+  is_active: boolean;
 }
+
+// ---- Event bookings ----
 
 export type BookingStatus = 'new' | 'contacted' | 'quoted' | 'confirmed' | 'completed' | 'cancelled';
 
@@ -138,8 +68,20 @@ export interface EventBooking {
   notes: string;
   status: BookingStatus;
   quoted_amount: number | null; // paise
+  vendor_earning: number | null; // paise, quote minus platform fee (Phase 2)
+  platform_fee: number | null; // paise, 0 in Phase 1
   admin_notes: string;
   created_at: string;
+}
+
+// ---- Portfolio ----
+
+export interface PastEvent {
+  id: number;
+  title: string;
+  kind: string; // e.g. Conference, Inauguration
+  place: string;
+  note?: string;
 }
 
 export interface StoreSettings {
@@ -148,7 +90,5 @@ export interface StoreSettings {
   phone: string;
   email: string;
   address: string;
-  free_shipping_from: number; // paise
-  shipping_fee: number; // paise
   accept_bookings: boolean;
 }
