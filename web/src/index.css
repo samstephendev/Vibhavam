@@ -12,12 +12,12 @@
     --c-accent-soft: 255 240 204; /* #FFF0CC */
     --c-accent-text: 138 87 0; /* #8A5700 */
     --c-secondary: 67 12 22; /* #430C16 */
-    --c-secondary-soft: 245 239 236; /* #F5EFEC */
-    --c-background: 253 250 248; /* #FDFAF8 */
+    --c-secondary-soft: 245 237 224; /* #F5EDE0 */
+    --c-background: 252 246 234; /* #FCF6EA */
     --c-surface: 255 255 255; /* #FFFFFF */
     --c-ink: 38 21 15; /* #26150F */
     --c-ink-muted: 111 95 89; /* #6F5F59 */
-    --c-line: 237 228 223; /* #EDE4DF */
+    --c-line: 235 225 211; /* #EBE1D3 */
     --c-success: 20 119 58; /* #14773A */
     color-scheme: light;
   }
