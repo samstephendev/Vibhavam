@@ -21,14 +21,34 @@ export default function AboutPage() {
             </p>
             <p className="font-medium text-ink">Customer satisfaction is our first principle.</p>
           </div>
-          <p className="mt-6 text-sm">
-            <span className="font-semibold">G. Jeyakumar</span> <span className="text-ink-muted">· Chief Executive Officer</span>
-          </p>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <ImagePlaceholder label="Team photo" className="col-span-2 aspect-video w-full rounded-card" />
           <ImagePlaceholder label="Office photo" className="aspect-square w-full rounded-card" />
           <ImagePlaceholder label="Crew at work" className="aspect-square w-full rounded-card" />
+        </div>
+      </section>
+
+      {/* Leadership */}
+      <section className="card grid overflow-hidden sm:grid-cols-[260px_1fr] lg:grid-cols-[320px_1fr]">
+        <img
+          src="/images/team/ceo-g-jeyakumar.jpg"
+          alt="G. Jeyakumar, Chief Executive Officer of Vaibhavam Event Architects"
+          width={600}
+          height={822}
+          loading="lazy"
+          className="aspect-[3/4] h-full w-full object-cover object-top"
+        />
+        <div className="flex flex-col justify-center p-6 sm:p-10">
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Leadership</p>
+          <h2 className="mt-2 text-2xl font-bold sm:text-3xl">G. Jeyakumar</h2>
+          <p className="mt-1 text-sm font-medium text-ink-muted">Chief Executive Officer</p>
+          <p className="mt-5 max-w-xl text-ink-muted">
+            G. Jeyakumar leads Vaibhavam Event Architects and Yes Yes Media. Under him the company has grown from a two-person team in
+            2005 to more than 10 full-time staff and 100+ crew, running weddings, conferences, exhibitions and state functions across
+            Tamil Nadu.
+          </p>
+          <div className="mt-6"><Button to="/contact" variant="outline">Talk to our team</Button></div>
         </div>
       </section>
 
