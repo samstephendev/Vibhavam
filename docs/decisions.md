@@ -47,3 +47,10 @@
 - 2026-12-22: Photos replaced by `components/ImagePlaceholder` (labelled grey boxes) on home, services, portfolio and
   about, with image spots like the reference site (service cards, portfolio cards, gallery strip, service banners).
   Services and past events have an optional `image` field: set it and the real photo replaces the placeholder.
+
+## 2026-12-22 Colour palette for light and dark mode: marigold and maroon
+- Logo red `#E3000F` stays the primary colour for buttons and icons. Red text uses `primary-text`, which is lighter in
+  dark mode because the logo red was too dim to read there (contrast about 3.8:1; the target is 4.5:1).
+- New `accent` (marigold) is for decoration only: icon circles, big numbers, ticks. `secondary` is now deep maroon, used for
+  the top bar and the brand section in both modes. Greys are slightly warm.
+- All hex values for both modes are in `web/src/index.css`; `web/tailwind.config.js` maps them to class names.

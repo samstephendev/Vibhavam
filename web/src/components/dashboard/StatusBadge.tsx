@@ -2,7 +2,7 @@ import { label } from '../../lib/bookingStatus';
 
 // One colour per status, shared by orders and bookings.
 const tones: Record<string, string> = {
-  new: 'bg-primary-soft text-primary dark:text-red-300',
+  new: 'bg-primary-soft text-primary',
   pending: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300',
   contacted: 'bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300',
   paid: 'bg-sky-100 text-sky-800 dark:bg-sky-500/15 dark:text-sky-300',

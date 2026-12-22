@@ -3,7 +3,7 @@ const v = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
 /** @type {import('tailwindcss').Config} */
 // Design tokens live here. Flutter (Phase 3) should copy these same values.
-// Colours come from the Vaibhavam logo and company profile.
+// Primary red comes from the Vaibhavam logo. Hex values for both modes are in src/index.css.
 export default {
   darkMode: 'class', // .dark on <html>; light/dark values live as CSS variables in src/index.css
   content: ['./index.html', './src/**/*.{ts,tsx}'],
@@ -13,20 +13,31 @@ export default {
         primary: {
           DEFAULT: '#E3000F', // Vaibhavam red
           hover: '#C0000D',
-          soft: v('primary-soft'), // light #FDE8EA
+          soft: v('primary-soft'),
+        },
+        // Decoration only (icons, numbers, highlights). Buttons and links stay red.
+        accent: {
+          DEFAULT: v('accent'), // marigold fill
+          on: v('on-accent'), // text or icon on an accent fill
+          soft: v('accent-soft'),
+          text: v('accent-text'), // accent readable as text
         },
         secondary: {
-          DEFAULT: v('secondary'), // logo black #1A1A18
-          soft: v('secondary-soft'), // light #F2F2F0
+          DEFAULT: v('secondary'),
+          soft: v('secondary-soft'),
         },
-        background: v('background'), // light #FAFAF9
-        surface: v('surface'), // light #FFFFFF
+        background: v('background'),
+        surface: v('surface'),
         ink: {
-          DEFAULT: v('ink'), // light #1A1A18
-          muted: v('ink-muted'), // light #6B6B66
+          DEFAULT: v('ink'),
+          muted: v('ink-muted'),
         },
-        line: v('line'), // light #ECECEA
-        success: v('success'), // light #15803D
+        line: v('line'),
+        success: v('success'),
+      },
+      // text-primary uses a red that stays readable in both modes; bg-primary stays logo red.
+      textColor: {
+        primary: { DEFAULT: v('primary-text') },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
