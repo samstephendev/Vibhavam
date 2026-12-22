@@ -35,7 +35,7 @@ export default function AboutPage() {
           src="/images/team/ceo-g-jeyakumar.jpg"
           alt="G. Jeyakumar, Chief Executive Officer of Vaibhavam Event Architects"
           width={600}
-          height={822}
+          height={764}
           loading="lazy"
           className="aspect-[3/4] h-full w-full object-cover object-top"
         />
