@@ -58,7 +58,7 @@ export default function HomePage() {
         <div className="relative">
           <ImagePlaceholder label="Hero photo · wide stage or event shot" alt="A stage designed by Vaibhavam" className="aspect-[4/3] w-full rounded-card shadow-soft" />
           <div className="card absolute -bottom-5 left-4 flex items-center gap-3 px-4 py-3 shadow-soft sm:left-6">
-            <span className="text-2xl font-bold text-primary">20+</span>
+            <span className="text-2xl font-bold text-accent-text">20+</span>
             <span className="text-xs leading-tight text-ink-muted">years of<br />celebrations</span>
           </div>
         </div>
@@ -71,7 +71,7 @@ export default function HomePage() {
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map(({ icon: Icon, title, text }) => (
             <div key={title} className="card flex gap-4 p-5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><Icon className="h-5 w-5" /></span>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-text"><Icon className="h-5 w-5" /></span>
               <div>
                 <h3 className="font-semibold">{title}</h3>
                 <p className="mt-1 text-sm text-ink-muted">{text}</p>
@@ -96,21 +96,21 @@ export default function HomePage() {
       </section>
 
       {/* Brand statement */}
-      <section className="bg-secondary py-16 text-white dark:bg-surface">
+      <section className="bg-secondary py-16 text-white">
         <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="text-3xl font-bold sm:text-4xl">Vai·bha·vam</p>
-            <p className="mt-1 text-sm italic text-white/70 dark:text-ink-muted">noun · grandeur, splendour, a celebration done in style</p>
-            <p className="mt-6 max-w-lg text-white/85 dark:text-ink-muted">
+            <p className="mt-1 text-sm italic text-white/70">noun · grandeur, splendour, a celebration done in style</p>
+            <p className="mt-6 max-w-lg text-white/85">
               That is the promise in our name. We started in 2005 to bring professional planning to a business run by mandap owners and tent
               operators, and we still treat every event, big or small, as a chance to create everlasting memories.
             </p>
-            <Button to="/about" variant="outline" className="mt-8 border-white/30 bg-transparent text-white hover:border-white dark:border-line dark:text-ink">Our story</Button>
+            <Button to="/about" variant="outline" className="mt-8 border-white/30 bg-transparent text-white hover:border-white">Our story</Button>
           </div>
           <ul className="space-y-3">
             {promises.map((p) => (
-              <li key={p} className="flex items-center gap-3 rounded-card border border-white/10 bg-white/5 p-5 dark:border-line dark:bg-background">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary"><Check className="h-4 w-4 text-white" /></span>
+              <li key={p} className="flex items-center gap-3 rounded-card border border-white/10 bg-white/5 p-5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-accent-on"><Check className="h-4 w-4" /></span>
                 <span className="font-medium">{p}</span>
               </li>
             ))}
@@ -152,7 +152,7 @@ export default function HomePage() {
       <section className="container-page grid grid-cols-2 gap-3 lg:grid-cols-4">
         {counters.map(([n, l]) => (
           <div key={l} className="card p-6 text-center">
-            <p className="text-3xl font-bold text-primary sm:text-4xl">{n}</p>
+            <p className="text-3xl font-bold text-accent-text sm:text-4xl">{n}</p>
             <p className="mt-1 text-sm text-ink-muted">{l}</p>
           </div>
         ))}

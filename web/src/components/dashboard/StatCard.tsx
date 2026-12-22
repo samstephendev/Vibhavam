@@ -6,7 +6,7 @@ export default function StatCard({ label, value, hint, icon: Icon, loading }: { 
     <div className="card p-5">
       <div className="flex items-center justify-between">
         <span className="text-sm text-ink-muted">{label}</span>
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-soft text-primary">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft text-accent-text">
           <Icon className="h-4 w-4" />
         </span>
       </div>

@@ -5,26 +5,36 @@
 @layer base {
   /* Light and dark design tokens (RGB channels). Flutter can copy these values. */
   :root {
+    --c-primary-text: 209 0 14; /* #D1000E */
     --c-primary-soft: 253 232 234; /* #FDE8EA */
-    --c-secondary: 26 26 24; /* #1A1A18 */
-    --c-secondary-soft: 242 242 240; /* #F2F2F0 */
-    --c-background: 250 250 249; /* #FAFAF9 */
+    --c-accent: 245 168 0; /* #F5A800 */
+    --c-on-accent: 43 18 6; /* #2B1206 */
+    --c-accent-soft: 255 240 204; /* #FFF0CC */
+    --c-accent-text: 138 87 0; /* #8A5700 */
+    --c-secondary: 67 12 22; /* #430C16 */
+    --c-secondary-soft: 245 239 236; /* #F5EFEC */
+    --c-background: 253 250 248; /* #FDFAF8 */
     --c-surface: 255 255 255; /* #FFFFFF */
-    --c-ink: 26 26 24; /* #1A1A18 */
-    --c-ink-muted: 107 107 102; /* #6B6B66 */
-    --c-line: 236 236 234; /* #ECECEA */
-    --c-success: 21 128 61; /* #15803D */
+    --c-ink: 38 21 15; /* #26150F */
+    --c-ink-muted: 111 95 89; /* #6F5F59 */
+    --c-line: 237 228 223; /* #EDE4DF */
+    --c-success: 20 119 58; /* #14773A */
     color-scheme: light;
   }
   .dark {
-    --c-primary-soft: 58 18 21; /* #3A1215 */
-    --c-secondary: 44 44 41; /* #2C2C29 */
-    --c-secondary-soft: 38 38 36; /* #262624 */
-    --c-background: 18 18 17; /* #121211 */
-    --c-surface: 28 28 26; /* #1C1C1A */
-    --c-ink: 242 242 240; /* #F2F2F0 */
-    --c-ink-muted: 163 163 158; /* #A3A39E */
-    --c-line: 46 46 43; /* #2E2E2B */
+    --c-primary-text: 255 128 134; /* #FF8086 */
+    --c-primary-soft: 70 21 27; /* #46151B */
+    --c-accent: 255 184 31; /* #FFB81F */
+    --c-on-accent: 43 18 6; /* #2B1206 */
+    --c-accent-soft: 64 43 12; /* #402B0C */
+    --c-accent-text: 255 197 77; /* #FFC54D */
+    --c-secondary: 67 15 25; /* #430F19 */
+    --c-secondary-soft: 50 33 36; /* #322124 */
+    --c-background: 23 14 16; /* #170E10 */
+    --c-surface: 35 23 25; /* #231719 */
+    --c-ink: 249 241 237; /* #F9F1ED */
+    --c-ink-muted: 191 172 167; /* #BFACA7 */
+    --c-line: 63 44 47; /* #3F2C2F */
     --c-success: 74 222 128; /* #4ADE80 */
     color-scheme: dark;
   }

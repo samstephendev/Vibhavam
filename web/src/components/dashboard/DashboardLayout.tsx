@@ -38,7 +38,7 @@ export default function DashboardLayout({ area, nav }: { area: string; nav: NavI
           onClick={() => setDrawer(false)}
           className={({ isActive }) =>
             `flex h-11 items-center gap-3 rounded-control px-3 text-sm font-medium transition ${
-              isActive ? 'bg-primary-soft text-primary dark:text-red-300' : 'text-ink-muted hover:bg-secondary-soft hover:text-ink'
+              isActive ? 'bg-primary-soft text-primary' : 'text-ink-muted hover:bg-secondary-soft hover:text-ink'
             } ${compact ? 'justify-center px-0' : ''}`
           }
         >
@@ -106,7 +106,7 @@ export default function DashboardLayout({ area, nav }: { area: string; nav: NavI
           <button type="button" onClick={() => setDrawer(true)} className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full hover:bg-secondary-soft lg:hidden" aria-label="Open menu">
             <Menu className="h-5 w-5" />
           </button>
-          <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary dark:text-red-300">{area}</span>
+          <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary">{area}</span>
           <div className="ml-auto flex items-center gap-1">
             <span className="mr-2 hidden text-sm text-ink-muted sm:inline">{user?.name}</span>
             <ThemeToggle />
