@@ -28,8 +28,16 @@ const counters = [
   ['12', 'Event services'],
 ];
 
-// Labels for the gallery placeholders; swap each for a real photo later.
-const gallery = ['Wedding mandap', 'Conference stage', 'Exhibition stalls', 'Sangeet night', 'Product launch', 'Birthday décor', 'Annual day'];
+// Stand-in gallery photos from the company profile; swap for real event photos later.
+const gallery = [
+  { src: 'mandap', label: 'Wedding mandap' },
+  { src: 'stage', label: 'Floral stage backdrop' },
+  { src: 'sangeet', label: 'Sangeet night' },
+  { src: 'wedding-hall', label: 'Wedding hall décor' },
+  { src: 'dance', label: 'Sangeet dance' },
+  { src: 'aisle', label: 'Wedding aisle' },
+  { src: 'couple', label: 'Couple photoshoot' },
+];
 
 const promises = ['One team from first call to final pack-up', 'Designs made for your event, not copied', 'Clear, itemised quotes'];
 
@@ -56,7 +64,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="relative">
-          <ImagePlaceholder label="Hero photo · wide stage or event shot" alt="A stage designed by Vaibhavam" className="aspect-[4/3] w-full rounded-card shadow-soft" />
+          <ImagePlaceholder label="Hero photo" src="/images/gallery/hero.jpg" alt="A stage designed by Vaibhavam" className="aspect-[4/3] w-full rounded-card shadow-soft" />
           <div className="card absolute -bottom-5 left-4 flex items-center gap-3 px-4 py-3 shadow-soft sm:left-6">
             <span className="text-2xl font-bold text-accent-text">20+</span>
             <span className="text-xs leading-tight text-ink-muted">years of<br />celebrations</span>
@@ -141,7 +149,7 @@ export default function HomePage() {
         </div>
         <div className="mt-8 grid auto-rows-[140px] grid-cols-2 gap-3 sm:auto-rows-[180px] lg:grid-cols-4">
           {gallery.map((g, i) => (
-            <ImagePlaceholder key={g} label={g} className={`h-full w-full rounded-card ${i === 0 ? 'col-span-2 row-span-2' : ''} ${i === 3 || i === 6 ? 'lg:col-span-2' : ''}`} />
+            <ImagePlaceholder key={g.src} label={g.label} src={`/images/gallery/${g.src}.jpg`} alt={g.label} className={`h-full w-full rounded-card ${i === 0 ? 'col-span-2 row-span-2' : ''} ${i === 3 || i === 6 ? 'lg:col-span-2' : ''}`} />
           ))}
         </div>
       </section>

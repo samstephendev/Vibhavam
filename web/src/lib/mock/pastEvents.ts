@@ -18,9 +18,9 @@ export const pastEvents: PastEvent[] = [
 
 // Sister companies from the profile. Wedding products and flowers are sold by Kothai Pookadai.
 export const sisterCompanies = [
-  { name: 'Kothai Pookadai', text: 'Flowers, garlands and wedding products: cards, return gifts, trays and more.' },
-  { name: 'Dhanam Decorators', text: 'Decoration services for halls, homes and functions.' },
-  { name: 'Hayagreeva Interior & Exterior', text: 'Interior and exterior design and fit-outs.' },
+  { name: 'Kothai Pookadai', tagline: 'Flower and wedding store', logo: '/images/sister/kothai.png', text: 'Our newest firm, specialising in flowers and wedding products.' },
+  { name: 'Dhanam Decorators', tagline: 'Excel Excellence...', logo: '/images/sister/dhanam.png', text: 'Decoration services for halls, homes and functions.' },
+  { name: 'Hayagreeva Interior & Exterior', tagline: 'Interior & exterior', logo: '/images/sister/hayagreeva.png', text: 'Interior and exterior design and fit-outs.' },
 ];
 
 export const portfolioCategories: { key: PortfolioCategory; label: string }[] = [

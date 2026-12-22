@@ -57,3 +57,4 @@
 - Light background is a subtle cream `#FCF6EA`, with the light grey fills and borders warmed to match. Cards stay white.
 - 2026-12-22: About page gets a Leadership section with the founder and CEO, G. Jeyakumar.
   Photo at `web/public/images/team/ceo-g-jeyakumar.jpg` (resized to 600 px wide). Swap the file to update it.
+- 2026-12-22: Added stand-in photos from the company profile PDF to the services, home hero and gallery (swap for real event photos later), plus the real sister company logos. Portfolio, About and service-detail extras stay placeholders; the CEO photo is unchanged.
