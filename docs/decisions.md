@@ -54,3 +54,4 @@
 - New `accent` (marigold) is for decoration only: icon circles, big numbers, ticks. `secondary` is now deep maroon, used for
   the top bar and the brand section in both modes. Greys are slightly warm.
 - All hex values for both modes are in `web/src/index.css`; `web/tailwind.config.js` maps them to class names.
+- Light background is a subtle cream `#FCF6EA`, with the light grey fills and borders warmed to match. Cards stay white.
