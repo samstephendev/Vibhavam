@@ -61,6 +61,7 @@ export const eventServices: EventService[] = seeds.map(([group, name, summary, d
   highlights,
   starting_price,
   currency: 'INR',
+  image: `/images/services/${slugify(name)}.jpg`, // stand-in photo from the company profile; swap for real event photos later
   is_active: true,
 }));
 
