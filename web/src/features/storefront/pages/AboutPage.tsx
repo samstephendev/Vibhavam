@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import Button from '../../../components/Button';
+import ImagePlaceholder from '../../../components/ImagePlaceholder';
 import SisterCompanies from '../components/SisterCompanies';
 import { store } from '../data/store';
 
@@ -24,7 +25,11 @@ export default function AboutPage() {
             <span className="font-semibold">G. Jeyakumar</span> <span className="text-ink-muted">· Chief Executive Officer</span>
           </p>
         </div>
-        <img src="/images/hero-stage.jpg" alt="A wedding stage set up by Vaibhavam" className="aspect-[4/3] w-full rounded-card object-cover" />
+        <div className="grid grid-cols-2 gap-3">
+          <ImagePlaceholder label="Team photo" className="col-span-2 aspect-video w-full rounded-card" />
+          <ImagePlaceholder label="Office photo" className="aspect-square w-full rounded-card" />
+          <ImagePlaceholder label="Crew at work" className="aspect-square w-full rounded-card" />
+        </div>
       </section>
 
       <SisterCompanies />
