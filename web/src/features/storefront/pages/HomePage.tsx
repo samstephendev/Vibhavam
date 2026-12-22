@@ -1,25 +1,33 @@
-import { ArrowRight, CalendarCheck, ClipboardList, Landmark, PartyPopper, Phone } from 'lucide-react';
+import { ArrowRight, Camera, Check, Flower2, Lightbulb, MapPinned, Music, Phone, Speaker } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Button from '../../../components/Button';
-import { pastEvents } from '../../../lib/mock/pastEvents';
 import { useServices } from '../../../lib/mock/useMockData';
 import { useMockLoading } from '../../../lib/useMockLoading';
+import EnquiryForm from '../components/EnquiryForm';
+import Organisations from '../components/Organisations';
+import PortfolioGrid from '../components/PortfolioGrid';
 import ServiceCard, { ServiceCardSkeleton } from '../components/ServiceCard';
 import SisterCompanies from '../components/SisterCompanies';
 import { store } from '../data/store';
 
-const steps = [
-  { icon: Phone, title: 'Tell us', text: 'Send a booking request or call. We get back within one working day.' },
-  { icon: ClipboardList, title: 'Plan together', text: 'We visit the venue, share ideas and fix the details with you.' },
-  { icon: CalendarCheck, title: 'Get a quote', text: 'A clear, itemised quote. Confirm with an advance.' },
-  { icon: PartyPopper, title: 'Celebrate', text: 'Our team sets up and runs the day, so you can enjoy it.' },
+// What the team handles on every event, whatever the service.
+const capabilities = [
+  { icon: Lightbulb, title: 'Concept & design', text: 'Themes, mood boards and layouts made for your event.' },
+  { icon: Flower2, title: 'Stage & décor', text: 'Mandaps, stages, entrances and floral work.' },
+  { icon: Speaker, title: 'Sound, light & AV', text: 'PA, lighting, LED walls, projectors and screens.' },
+  { icon: MapPinned, title: 'Venue & logistics', text: 'Halls, lawns, guest stay, transport and help desks.' },
+  { icon: Music, title: 'Artists & entertainment', text: 'Anchors, live bands, DJs, dancers and performers.' },
+  { icon: Camera, title: 'Photo & video', text: 'Candid, traditional and drone coverage.' },
 ];
 
-const stats = [
-  ['2005', 'Planning events since'],
-  ['100+', 'Crew on every big day'],
+const counters = [
+  ['2005', 'Year we started'],
+  ['10+', 'Full-time planners'],
+  ['100+', 'Crew on the big days'],
   ['12', 'Event services'],
 ];
+
+const promises = ['One team from first call to final pack-up', 'Designs made for your event, not copied', 'Clear, itemised quotes'];
 
 export default function HomePage() {
   const loading = useMockLoading();
@@ -27,96 +35,123 @@ export default function HomePage() {
   const active = services.filter((s) => s.is_active);
 
   return (
-    <div className="container-page space-y-16 pt-4 sm:pt-6">
-      {/* Hero */}
-      <section className="relative overflow-hidden rounded-card bg-secondary">
-        <img src="/images/hero-stage.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-transparent" />
-        <div className="relative max-w-xl px-6 py-14 text-white sm:px-10 sm:py-20">
-          <p className="text-xs font-semibold uppercase tracking-widest text-white/80">Vaibhavam Event Architects · Madurai</p>
-          <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-5xl">Creating everlasting memories</h1>
-          <p className="mt-4 text-sm text-white/85 sm:text-base">
-            Weddings, conferences, exhibitions and celebrations, designed and run end to end by one team since 2005.
+    <div className="space-y-20 pb-4">
+      {/* Hero: text and image side by side */}
+      <section className="container-page grid gap-8 pt-8 lg:grid-cols-2 lg:items-center lg:pt-14">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Vaibhavam Event Architects · Madurai</p>
+          <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl">
+            Events designed, built and run <span className="text-primary">end to end</span>
+          </h1>
+          <p className="mt-5 max-w-lg text-ink-muted sm:text-lg">
+            Weddings, conferences, exhibitions and state functions across Tamil Nadu, planned by one team since 2005.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/book">Book an event <ArrowRight className="h-4 w-4" /></Button>
-            <Button to="/services" variant="outline" className="border-white/40 bg-white/10 text-white hover:border-white hover:bg-white/20 dark:bg-white/10 dark:text-white">
-              Our services
-            </Button>
+            <Button to="/portfolio" variant="outline">See our work</Button>
+          </div>
+        </div>
+        <div className="relative">
+          <img src="/images/hero-stage.jpg" alt="A wedding stage designed by Vaibhavam" className="aspect-[4/3] w-full rounded-card object-cover shadow-soft" />
+          <div className="card absolute -bottom-5 left-4 flex items-center gap-3 px-4 py-3 shadow-soft sm:left-6">
+            <span className="text-2xl font-bold text-primary">20+</span>
+            <span className="text-xs leading-tight text-ink-muted">years of<br />celebrations</span>
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="grid grid-cols-3 gap-3">
-        {stats.map(([n, l]) => (
-          <div key={l} className="card p-4 text-center sm:p-6">
-            <p className="text-2xl font-bold text-primary sm:text-3xl">{n}</p>
-            <p className="mt-1 text-xs text-ink-muted sm:text-sm">{l}</p>
+      {/* Capabilities */}
+      <section className="container-page">
+        <p className="text-xs font-semibold uppercase tracking-widest text-primary">What we do</p>
+        <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Everything an event needs, under one roof</h2>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="card flex gap-4 p-5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><Icon className="h-5 w-5" /></span>
+              <div>
+                <h3 className="font-semibold">{title}</h3>
+                <p className="mt-1 text-sm text-ink-muted">{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="container-page">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Services</p>
+            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Pick the event you are planning</h2>
+          </div>
+          <Link to="/services" className="shrink-0 text-sm font-semibold text-primary hover:underline">All services</Link>
+        </div>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {loading ? Array.from({ length: 8 }, (_, i) => <ServiceCardSkeleton key={i} />) : active.slice(0, 8).map((s) => <ServiceCard key={s.id} service={s} />)}
+        </div>
+      </section>
+
+      {/* Brand statement */}
+      <section className="bg-secondary py-16 text-white dark:bg-surface">
+        <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="text-3xl font-bold sm:text-4xl">Vai·bha·vam</p>
+            <p className="mt-1 text-sm italic text-white/70 dark:text-ink-muted">noun · grandeur, splendour, a celebration done in style</p>
+            <p className="mt-6 max-w-lg text-white/85 dark:text-ink-muted">
+              That is the promise in our name. We started in 2005 to bring professional planning to a business run by mandap owners and tent
+              operators, and we still treat every event, big or small, as a chance to create everlasting memories.
+            </p>
+            <Button to="/about" variant="outline" className="mt-8 border-white/30 bg-transparent text-white hover:border-white dark:border-line dark:text-ink">Our story</Button>
+          </div>
+          <ul className="space-y-3">
+            {promises.map((p) => (
+              <li key={p} className="flex items-center gap-3 rounded-card border border-white/10 bg-white/5 p-5 dark:border-line dark:bg-background">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary"><Check className="h-4 w-4 text-white" /></span>
+                <span className="font-medium">{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Portfolio */}
+      <section className="container-page">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Portfolio</p>
+            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Landmark events we have run</h2>
+          </div>
+          <Link to="/portfolio" className="shrink-0 text-sm font-semibold text-primary hover:underline">View all</Link>
+        </div>
+        <div className="mt-8"><PortfolioGrid limit={6} /></div>
+      </section>
+
+      <div className="container-page"><Organisations /></div>
+
+      {/* Counters */}
+      <section className="container-page grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {counters.map(([n, l]) => (
+          <div key={l} className="card p-6 text-center">
+            <p className="text-3xl font-bold text-primary sm:text-4xl">{n}</p>
+            <p className="mt-1 text-sm text-ink-muted">{l}</p>
           </div>
         ))}
       </section>
 
-      {/* Services */}
-      <section>
-        <div className="flex items-end justify-between">
-          <h2 className="text-xl font-bold sm:text-2xl">What we do</h2>
-          <Link to="/services" className="text-sm font-semibold text-primary hover:underline">All services</Link>
-        </div>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {loading
-            ? Array.from({ length: 8 }, (_, i) => <ServiceCardSkeleton key={i} />)
-            : active.slice(0, 8).map((s) => <ServiceCard key={s.id} service={s} />)}
-        </div>
-      </section>
+      <div className="container-page"><SisterCompanies /></div>
 
-      {/* How it works */}
-      <section className="card p-6 sm:p-10">
-        <h2 className="text-xl font-bold sm:text-2xl">How booking works</h2>
-        <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map(({ icon: Icon, title, text }, i) => (
-            <li key={title}>
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white"><Icon className="h-5 w-5" /></span>
-                <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">Step {i + 1}</span>
-              </div>
-              <h3 className="mt-3 font-semibold">{title}</h3>
-              <p className="mt-1 text-sm text-ink-muted">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Past events */}
-      <section>
-        <div className="flex items-end justify-between">
-          <h2 className="text-xl font-bold sm:text-2xl">Trusted for landmark events</h2>
-          <Link to="/past-events" className="text-sm font-semibold text-primary hover:underline">See all</Link>
-        </div>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {pastEvents.slice(0, 6).map((e) => (
-            <li key={e.id} className="card flex gap-3 p-5">
-              <Landmark className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-              <div>
-                <p className="font-medium">{e.title}</p>
-                <p className="mt-1 text-xs text-ink-muted">{e.note ?? e.kind} · {e.place}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <SisterCompanies />
-
-      {/* CTA */}
-      <section className="rounded-card bg-secondary p-6 text-white sm:p-10 dark:bg-surface dark:ring-1 dark:ring-line">
-        <h2 className="text-xl font-bold sm:text-2xl">Planning an event?</h2>
-        <p className="mt-2 max-w-xl text-sm text-white/80 dark:text-ink-muted">Tell us the date and what you have in mind. We will call you back with ideas and a quote.</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button to="/book">Book an event</Button>
-          <a href={`tel:+91${store.phones[0].replace(/\D/g, '')}`} className="inline-flex h-11 items-center gap-2 rounded-control border border-white/30 px-5 text-sm font-semibold text-white hover:border-white dark:border-line dark:text-ink">
-            <Phone className="h-4 w-4" /> {store.phones[0]}
-          </a>
+      {/* Enquiry */}
+      <section className="container-page">
+        <div className="card grid gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Get in touch</p>
+            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Ready to plan?</h2>
+            <p className="mt-3 text-sm text-ink-muted">Share a few details and we will call you back with ideas and a quote.</p>
+            <a href={`tel:+91${store.phones[0].replace(/\D/g, '')}`} className="mt-6 inline-flex items-center gap-2 font-semibold hover:text-primary">
+              <Phone className="h-4 w-4 text-primary" /> {store.phones[0]}
+            </a>
+          </div>
+          <EnquiryForm />
         </div>
       </section>
     </div>

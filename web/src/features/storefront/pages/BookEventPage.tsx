@@ -7,11 +7,10 @@ import SelectField from '../../../components/SelectField';
 import TextareaField from '../../../components/TextareaField';
 import { useAuth } from '../../../lib/auth';
 import { eventTypes, timeSlots } from '../../../lib/bookingStatus';
-import { BOOKINGS_KEY, mockBookings } from '../../../lib/mock/bookings';
+import { saveBooking } from '../../../lib/mock/saveBooking';
 import { useServices, useSettings } from '../../../lib/mock/useMockData';
 import { formatMoney } from '../../../lib/money';
 import type { EventBooking } from '../../../lib/types';
-import { readStored } from '../../../lib/usePersistentState';
 import { isEmail, isIndianMobile, todayISO } from '../../../lib/validate';
 import { store } from '../data/store';
 
@@ -68,36 +67,24 @@ export default function BookEventPage() {
     setErrors(errs);
     if (Object.keys(errs).length || !service) return;
 
-    // Mock: saved in this browser so it shows up in the admin panel. Later: POST /api/bookings.
-    const all = readStored<EventBooking[]>(BOOKINGS_KEY, mockBookings);
-    const id = Math.max(0, ...all.map((b) => b.id)) + 1;
-    const booking: EventBooking = {
-      id,
-      booking_number: `VB${2400 + id}`,
-      user_id: user?.id ?? null,
-      vendor_id: service.vendor_id,
-      service_id: service.id,
-      event_type: form.event_type,
-      event_date: form.event_date,
-      time_slot: form.time_slot as EventBooking['time_slot'],
-      venue: form.venue.trim(),
-      city: form.city.trim(),
-      guests: Number(form.guests),
-      budget: Math.round(Number(form.budget) * 100),
-      currency: 'INR',
-      contact_name: form.contact_name.trim(),
-      phone: form.phone.replace(/\D/g, '').slice(-10),
-      email: form.email.trim(),
-      notes: form.notes.trim(),
-      status: 'new',
-      quoted_amount: null,
-      vendor_earning: null,
-      platform_fee: null,
-      admin_notes: '',
-      created_at: todayISO(),
-    };
+    let booking: EventBooking;
     try {
-      localStorage.setItem(BOOKINGS_KEY, JSON.stringify([booking, ...all]));
+      booking = saveBooking({
+        user_id: user?.id ?? null,
+        vendor_id: service.vendor_id,
+        service_id: service.id,
+        event_type: form.event_type,
+        event_date: form.event_date,
+        time_slot: form.time_slot as EventBooking['time_slot'],
+        venue: form.venue.trim(),
+        city: form.city.trim(),
+        guests: Number(form.guests),
+        budget: Math.round(Number(form.budget) * 100),
+        contact_name: form.contact_name.trim(),
+        phone: form.phone.replace(/\D/g, '').slice(-10),
+        email: form.email.trim(),
+        notes: form.notes.trim(),
+      });
     } catch {
       setSaveError(`Could not send your request. Please call us on ${store.phones[0]}.`);
       return;

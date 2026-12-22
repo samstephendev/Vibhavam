@@ -36,3 +36,11 @@
   completed bookings). Bookings and services pages are shared components with a `mode` prop.
 - Marketplace-ready: services and bookings carry `vendor_id`; bookings keep `quoted_amount`, `vendor_earning` and
   `platform_fee`. Starting prices are placeholders to confirm with the owner.
+
+## 2026-12-13 Layout modelled on an event-agency site (skilevents.com as reference)
+- Structure only, no copied text, images or branding: split hero, "what we do" capabilities, services, brand statement,
+  portfolio with filter tabs, "trusted by" names, counters, sister companies, quick enquiry form.
+- Header: Services dropdown grouped by Weddings / Corporate / Celebrations; menu Portfolio, About, Contact, Book an event.
+- `/past-events` renamed `/portfolio` (old link redirects). New `/contact` with a short enquiry form that saves a "new"
+  booking (event type "Enquiry", venue to be decided) so it lands in admin Bookings. `event_bookings.email` is now nullable.
+- No testimonials or client logos until real ones are provided.
