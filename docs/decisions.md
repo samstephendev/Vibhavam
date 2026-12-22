@@ -55,5 +55,5 @@
   the top bar and the brand section in both modes. Greys are slightly warm.
 - All hex values for both modes are in `web/src/index.css`; `web/tailwind.config.js` maps them to class names.
 - Light background is a subtle cream `#FCF6EA`, with the light grey fills and borders warmed to match. Cards stay white.
-- 2026-12-22: About page gets a Leadership section with the CEO, G. Jeyakumar (name and title from the company profile).
+- 2026-12-22: About page gets a Leadership section with the founder and CEO, G. Jeyakumar.
   Photo at `web/public/images/team/ceo-g-jeyakumar.jpg` (resized to 600 px wide). Swap the file to update it.

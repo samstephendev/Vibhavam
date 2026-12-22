@@ -33,7 +33,7 @@ export default function AboutPage() {
       <section className="card grid overflow-hidden sm:grid-cols-[260px_1fr] lg:grid-cols-[320px_1fr]">
         <img
           src="/images/team/ceo-g-jeyakumar.jpg"
-          alt="G. Jeyakumar, Chief Executive Officer of Vaibhavam Event Architects"
+          alt="G. Jeyakumar, Founder and CEO of Vaibhavam Event Architects"
           width={600}
           height={764}
           loading="lazy"
@@ -42,9 +42,9 @@ export default function AboutPage() {
         <div className="flex flex-col justify-center p-6 sm:p-10">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Leadership</p>
           <h2 className="mt-2 text-2xl font-bold sm:text-3xl">G. Jeyakumar</h2>
-          <p className="mt-1 text-sm font-medium text-ink-muted">Chief Executive Officer</p>
+          <p className="mt-1 text-sm font-medium text-ink-muted">Founder &amp; Chief Executive Officer</p>
           <p className="mt-5 max-w-xl text-ink-muted">
-            G. Jeyakumar leads Vaibhavam Event Architects and Yes Yes Media. Under him the company has grown from a two-person team in
+            G. Jeyakumar founded Yes Yes Media in 2005 and leads Vaibhavam Event Architects. Under him the company has grown from a two-person team in
             2005 to more than 10 full-time staff and 100+ crew, running weddings, conferences, exhibitions and state functions across
             Tamil Nadu.
           </p>
