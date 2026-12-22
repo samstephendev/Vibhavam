@@ -42,6 +42,7 @@ export interface EventService {
   starting_price: number; // paise
   currency: CurrencyCode;
   is_active: boolean;
+  image?: string; // photo URL; a placeholder shows until one is added
 }
 
 // ---- Event bookings ----
@@ -85,6 +86,7 @@ export interface PastEvent {
   kind: string; // e.g. Conference, Inauguration
   place: string;
   note?: string;
+  image?: string; // photo URL; a placeholder shows until one is added
 }
 
 export interface StoreSettings {

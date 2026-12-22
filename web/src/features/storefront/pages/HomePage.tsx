@@ -1,6 +1,7 @@
 import { ArrowRight, Camera, Check, Flower2, Lightbulb, MapPinned, Music, Phone, Speaker } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Button from '../../../components/Button';
+import ImagePlaceholder from '../../../components/ImagePlaceholder';
 import { useServices } from '../../../lib/mock/useMockData';
 import { useMockLoading } from '../../../lib/useMockLoading';
 import EnquiryForm from '../components/EnquiryForm';
@@ -27,6 +28,9 @@ const counters = [
   ['12', 'Event services'],
 ];
 
+// Labels for the gallery placeholders; swap each for a real photo later.
+const gallery = ['Wedding mandap', 'Conference stage', 'Exhibition stalls', 'Sangeet night', 'Product launch', 'Birthday décor', 'Annual day'];
+
 const promises = ['One team from first call to final pack-up', 'Designs made for your event, not copied', 'Clear, itemised quotes'];
 
 export default function HomePage() {
@@ -52,7 +56,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="relative">
-          <img src="/images/hero-stage.jpg" alt="A wedding stage designed by Vaibhavam" className="aspect-[4/3] w-full rounded-card object-cover shadow-soft" />
+          <ImagePlaceholder label="Hero photo · wide stage or event shot" alt="A stage designed by Vaibhavam" className="aspect-[4/3] w-full rounded-card shadow-soft" />
           <div className="card absolute -bottom-5 left-4 flex items-center gap-3 px-4 py-3 shadow-soft sm:left-6">
             <span className="text-2xl font-bold text-primary">20+</span>
             <span className="text-xs leading-tight text-ink-muted">years of<br />celebrations</span>
@@ -124,6 +128,22 @@ export default function HomePage() {
           <Link to="/portfolio" className="shrink-0 text-sm font-semibold text-primary hover:underline">View all</Link>
         </div>
         <div className="mt-8"><PortfolioGrid limit={6} /></div>
+      </section>
+
+      {/* Gallery strip */}
+      <section className="container-page">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Gallery</p>
+            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Moments from our events</h2>
+          </div>
+          <Link to="/portfolio" className="shrink-0 text-sm font-semibold text-primary hover:underline">See portfolio</Link>
+        </div>
+        <div className="mt-8 grid auto-rows-[140px] grid-cols-2 gap-3 sm:auto-rows-[180px] lg:grid-cols-4">
+          {gallery.map((g, i) => (
+            <ImagePlaceholder key={g} label={g} className={`h-full w-full rounded-card ${i === 0 ? 'col-span-2 row-span-2' : ''} ${i === 3 || i === 6 ? 'lg:col-span-2' : ''}`} />
+          ))}
+        </div>
       </section>
 
       <div className="container-page"><Organisations /></div>

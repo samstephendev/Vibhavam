@@ -44,3 +44,6 @@
 - `/past-events` renamed `/portfolio` (old link redirects). New `/contact` with a short enquiry form that saves a "new"
   booking (event type "Enquiry", venue to be decided) so it lands in admin Bookings. `event_bookings.email` is now nullable.
 - No testimonials or client logos until real ones are provided.
+- 2026-12-22: Photos replaced by `components/ImagePlaceholder` (labelled grey boxes) on home, services, portfolio and
+  about, with image spots like the reference site (service cards, portfolio cards, gallery strip, service banners).
+  Services and past events have an optional `image` field: set it and the real photo replaces the placeholder.

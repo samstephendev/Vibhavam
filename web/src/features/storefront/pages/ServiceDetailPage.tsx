@@ -1,6 +1,7 @@
 import { ArrowLeft, Check, Phone } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import Button from '../../../components/Button';
+import ImagePlaceholder from '../../../components/ImagePlaceholder';
 import { useServices } from '../../../lib/mock/useMockData';
 import { formatMoney } from '../../../lib/money';
 import ServiceCard from '../components/ServiceCard';
@@ -21,6 +22,7 @@ export default function ServiceDetailPage() {
       <Link to="/services" className="inline-flex items-center gap-1 text-sm text-ink-muted hover:text-ink">
         <ArrowLeft className="h-4 w-4" /> All services
       </Link>
+      <ImagePlaceholder label={`${service.name} · banner photo`} src={service.image} alt={service.name} className="aspect-[21/9] w-full rounded-card" />
       <div className="grid gap-8 lg:grid-cols-[1fr_340px] lg:items-start">
         <div>
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft text-primary"><ServiceIcon slug={service.slug} className="h-7 w-7" strokeWidth={1.5} /></span>
@@ -32,6 +34,10 @@ export default function ServiceDetailPage() {
               <li key={h} className="flex items-start gap-2 text-sm"><Check className="mt-0.5 h-4 w-4 shrink-0 text-success" />{h}</li>
             ))}
           </ul>
+          <h2 className="mt-8 font-semibold">From our past events</h2>
+          <div className="mt-3 grid grid-cols-3 gap-3">
+            {[1, 2, 3].map((n) => <ImagePlaceholder key={n} label={`Photo ${n}`} className="aspect-square w-full rounded-control" />)}
+          </div>
         </div>
         <aside className="card space-y-4 p-6 lg:sticky lg:top-28">
           <p className="text-sm text-ink-muted">Starts from</p>
